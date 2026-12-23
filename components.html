@@ -1,0 +1,938 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>组件 — Tactile UI</title>
+  <meta name="description" content="Tactile UI 组件库：导航、内容展示、数据、表单、操作与反馈六类 24 个示例，可操作、可查看状态、可复制结构。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f1eee8'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23ce451c'/%3E%3Ccircle cx='13.5' cy='13' r='3' fill='%23f3946c' opacity='.6'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tactile.css">
+  <link rel="stylesheet" href="css/keyed.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/tactile.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-head">
+    <div class="wrap site-head__inner">
+      <a class="brand" href="index.html" aria-label="Tactile UI 首页">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__name">Tactile UI</span>
+        <span class="brand__meta">轻拟物设计系统</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="foundations.html">设计规范</a>
+        <a href="components.html" aria-current="page">组件</a>
+        <a href="templates.html">页面模板</a>
+      </nav>
+      <div class="site-head__side">
+        <span class="site-head__ver">v2.0</span>
+        <a class="site-head__gh" href="https://github.com/4fuu/style-ref-tactile-controls" target="_blank" rel="noopener">GitHub <svg class="ic" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Components · 组件</p>
+        <h1>24 个示例，都能动手试。</h1>
+        <p class="page-head__lede">按导航、内容展示、数据、表单、操作与反馈分类。每个示例都带可操作的状态；点「复制结构」拿到的是这个示例当前的 HTML，行为由 <code>js/tactile.js</code> 统一接管。</p>
+        <div class="page-head__meta">
+          <span class="tag">六类</span><span class="tag">24 个示例</span><span class="tag">可复制结构</span><span class="tag">键盘可达</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap docs">
+      <aside class="docs__side">
+        <nav class="side-nav" aria-label="本页目录" data-spy>
+          <p class="side-nav__label">导航</p>
+          <a href="#c-topbar">顶部导航</a>
+          <a href="#c-breadcrumb">面包屑</a>
+          <a href="#c-tabs">标签页</a>
+          <a href="#c-pager">分页</a>
+          <p class="side-nav__label">内容展示</p>
+          <a href="#c-card">卡片</a>
+          <a href="#c-list">列表</a>
+          <a href="#c-tags">标签与徽章</a>
+          <p class="side-nav__label">数据</p>
+          <a href="#c-table">数据表</a>
+          <a href="#c-stats">统计数值</a>
+          <a href="#c-progress">进度条</a>
+          <p class="side-nav__label">表单</p>
+          <a href="#c-input">输入框</a>
+          <a href="#c-search">搜索框</a>
+          <a href="#c-select">下拉选择</a>
+          <a href="#c-choice">单选与复选</a>
+          <a href="#c-segmented">分段选择</a>
+          <a href="#c-toggle">开关</a>
+          <a href="#c-stepper">步进器</a>
+          <a href="#c-slider">滑杆</a>
+          <p class="side-nav__label">操作</p>
+          <a href="#c-glass">玻璃按钮</a>
+          <a href="#c-text-btn">文字与图标按钮</a>
+          <a href="#c-keypad">键面面板</a>
+          <p class="side-nav__label">反馈</p>
+          <a href="#c-notes">提示条</a>
+          <a href="#c-empty">空状态</a>
+          <a href="#c-loading">加载状态</a>
+        </nav>
+      </aside>
+
+      <div class="docs__main">
+        <nav class="cat-chips" aria-label="组件分类">
+          <a href="#cat-nav">导航</a><a href="#cat-content">内容展示</a><a href="#cat-data">数据</a><a href="#cat-form">表单</a><a href="#cat-action">操作</a><a href="#cat-feedback">反馈</a>
+        </nav>
+
+        <div class="note note--info" style="margin-bottom:26px">
+          <span class="note__icon" aria-hidden="true"><svg class="ic"><use href="#i-info"/></svg></span>
+          <div class="note__body"><strong>怎么用这些示例</strong>链接 <code>tactile.css</code>、<code>keyed.css</code>、<code>components.css</code> 并加载 <code>js/tactile.js</code>，然后复制任意示例的结构即可。图标来自脚本注入的内联 sprite，用 <code>&lt;use href="#i-…"&gt;</code> 引用。</div>
+        </div>
+
+        <!-- ============ 01 Navigation ============ -->
+        <section class="cat" id="cat-nav" data-spy-section>
+          <div class="cat__head">
+            <span class="cat__num">01</span>
+            <h2>导航</h2>
+            <span>Navigation</span>
+          </div>
+          <p class="cat__lede">导航是平的：位置感来自字重、压入表面的当前项和细分隔，不靠颜色块。</p>
+
+          <!-- Top bar -->
+          <article class="specimen" id="c-topbar" data-specimen>
+            <header class="specimen__head">
+              <div>
+                <p class="micro">Nav · 导航</p>
+                <h3 class="specimen__title">顶部导航 <span>Nav bar</span></h3>
+              </div>
+              <button type="button" class="copy-btn" data-copy="demo"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span data-copy-label>复制结构</span></button>
+            </header>
+            <p class="specimen__desc">整条导航是一块扁平表面：当前项压进表面，其余项保持文字。品牌、链接和右侧操作共用一条 56px 基线。</p>
+            <div class="specimen__stage" data-demo>
+              <nav class="nav-bar" aria-label="示例导航">
+                <span class="nav-bar__brand"><span class="nav-bar__dot" aria-hidden="true"></span>Northwind</span>
+                <div class="nav-bar__links">
+                  <a class="nav-bar__link" href="#c-topbar" aria-current="page">概览</a>
+                  <a class="nav-bar__link" href="#c-topbar">项目</a>
+                  <a class="nav-bar__link" href="#c-topbar">成员</a>
+                  <a class="nav-bar__link" href="#c-topbar">账单</a>
+                </div>
+                <span class="nav-bar__spacer"></span>
+                <button type="button" class="icon-btn" aria-label="收件箱"><svg class="ic" aria-hidden="true"><use href="#i-inbox"/></svg></button>
+                <button type="button" class="tac-btn tac-btn--ember tac-btn--sm"><span class="tac-btn__label">新建项目</span><span class="tac-btn__badge"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span></button>
+              </nav>
+            </div>
+            <div class="specimen__foot">
+              <span>当前项用 <code>aria-current="page"</code> 标出；窄屏下链接横向滚动。</span>
+              <span class="specimen__classes">.nav-bar · .nav-bar__link · .icon-btn · .tac-btn--sm</span>
+            </div>
+          </article>
+
+          <!-- Breadcrumb -->
+          <article class="specimen" id="c-breadcrumb" data-specimen>
+            <header class="specimen__head">
+              <div>
+                <p class="micro">Nav · 导航</p>
+                <h3 class="specimen__title">面包屑 <span>Breadcrumb</span></h3>
+              </div>
+              <button type="button" class="copy-btn" data-copy="demo"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span data-copy-label>复制结构</span></button>
+            </header>
+            <p class="specimen__desc">只在层级超过两层时出现。链接悬停时出现很浅的底，当前页不加底，只加字重。</p>
+            <div class="specimen__stage" data-demo>
+              <nav class="crumbs" aria-label="面包屑示例">
+                <a href="#c-breadcrumb">设计规范</a>
+                <svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+                <a href="#c-breadcrumb">材质层级</a>
+                <svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+                <span aria-current="page">光向与刻线</span>
+              </nav>
+            </div>
+            <div class="specimen__foot">
+              <span>最后一项不带链接，用 <code>aria-current="page"</code>。</span>
+              <span class="specimen__classes">.crumbs</span>
+            </div>
+          </article>
+
+          <!-- Tabs -->
+          <article class="specimen" id="c-tabs" data-specimen>
+            <header class="specimen__head">
+              <div>
+                <p class="micro">Nav · 导航</p>
+                <h3 class="specimen__title">标签页 <span>Tabs</span></h3>
+              </div>
+              <button type="button" class="copy-btn" data-copy="demo"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span data-copy-label>复制结构</span></button>
+            </header>
+            <p class="specimen__desc">切换同一对象的不同视图。选中项底部是一条 2.5px 的余烬色标记；方向键左右切换，Home / End 跳到首尾。</p>
+            <div class="specimen__stage" data-demo>
+              <div class="demo-narrow" data-tabs>
+                <div class="tabs" role="tablist" aria-label="标签页示例">
+                  <button type="button" class="tab" role="tab" id="tab-a" aria-controls="panel-a" aria-selected="true">概览</button>
+                  <button type="button" class="tab" role="tab" id="tab-b" aria-controls="panel-b" aria-selected="false" tabindex="-1">状态</button>
+                  <button type="button" class="tab" role="tab" id="tab-c" aria-controls="panel-c" aria-selected="false" tabindex="-1">无障碍</button>
+                </div>
+                <div class="tabpanel" role="tabpanel" id="panel-a" aria-labelledby="tab-a">默认标签的文字是次要墨色，悬停时加深并出现浅底。</div>
+                <div class="tabpanel" role="tabpanel" id="panel-b" aria-labelledby="tab-b" hidden>选中标签的文字变为墨色，底部出现余烬色标记，读屏通过 <code>aria-selected</code> 得知状态。</div>
+                <div class="tabpanel" role="tabpanel" id="panel-c" aria-labelledby="tab-c" hidden>用 ← → 方向键切换，Home / End 跳到第一个或最后一个标签。</div>
+              </div>
+            </div>
+            <div class="specimen__foot">
+              <span>键盘：<kbd>←</kbd> <kbd>→</kbd> <kbd>Home</kbd> <kbd>End</kbd></span>
+              <span class="specimen__classes">.tabs · .tab · .tabpanel</span>
+            </div>
+          </article>
+
+          <!-- Pager -->
+          <article class="specimen" id="c-pager" data-specimen>
+            <header class="specimen__head">
+              <div>
+                <p class="micro">Nav · 导航</p>
+                <h3 class="specimen__title">分页 <span>Pagination</span></h3>
+              </div>
+              <button type="button" class="copy-btn" data-copy="demo"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span data-copy-label>复制结构</span></button>
+            </header>
+            <p class="specimen__desc">当前页压进表面，和分段选择的选中态是同一种语言。数字使用等宽字形，避免翻页时宽度跳动。</p>
+            <div class="specimen__stage" data-demo>
+              <nav class="pager" aria-label="分页示例" data-pager data-status-label="page">
+                <button type="button" class="pager__btn" disabled aria-label="上一页"><svg class="ic" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+                <button type="button" class="pager__btn" data-page="1" aria-current="page">1</button>
+                <button type="button" class="pager__btn" data-page="2">2</button>
+                <button type="button" class="pager__btn" data-page="3">3</button>
+                <button type="button" class="pager__btn" data-page="4">4</button>
+                <button type="button" class="pager__btn" aria-label="下一页"><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+              </nav>
+            </div>
+            <div class="specimen__foot">
+              <span data-status aria-live="polite">第 1 页</span>
+              <span class="specimen__classes">.pager · .pager__btn</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- ============ 02 Content ============ -->
+        <section class="cat" id="cat-content" data-spy-section>
+          <div class="cat__head">
+            <span class="cat__num">02</span>
+            <h2>内容展示</h2>
+            <span>Content</span>
+          </div>
+          <p class="cat__lede">内容本身是平的。卡片和列表只提供一次顶部柔光与刻线分隔，把注意力留给标题、正文和图像。</p>
+
+          <!-- Card -->
+          <article class="specimen" id="c-card" data-specimen>
+            <header class="specimen__head">
+              <div>
+                <p class="micro">Content · 内容展示</p>
+                <h3 class="specimen__title">卡片 <span>Card</span></h3>
+              </div>
+              <button type="button" class="copy-btn" data-copy="demo"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span data-copy-label>复制结构</span></button>
+            </header>
+            <p class="specimen__desc">卡片是平面的面板，不压印、不悬浮。整张卡片只有一次顶部柔光；需要点击时，把整张卡片做成链接并加悬停抬升。</p>
+            <div class="specimen__stage" data-demo>
+              <article class="card" style="max-width:360px;margin:0 auto">
+                <div class="card__media" aria-hidden="true">
+                  <svg viewBox="0 0 304 132" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+                    <rect width="304" height="132" fill="#ece5d9"/>
+                    <rect x="34" y="26" width="150" height="72" rx="10" fill="#fbfaf7" stroke="#ded8cc"/>
+                    <rect x="42" y="34" width="134" height="2" rx="1" fill="#ffffff"/>
+                    <rect x="50" y="50" width="76" height="8" rx="4" fill="#ddd6c9"/>
+                    <rect x="50" y="64" width="48" height="8" rx="4" fill="#e5dfd3"/>
+                    <circle cx="232" cy="60" r="26" fill="#ce451c"/>
+                    <circle cx="224" cy="51" r="8" fill="#f3946c" opacity=".65"/>
+                    <rect x="196" y="98" width="84" height="2" rx="1" fill="#d9d2c5" opacity=".8"/>
+                  </svg>
+                </div>
+                <div class="card__body">
+                  <div class="card__kicker"><span class="tag tag--ember">规范</span><span class="micro">2026-12-18</span></div>
+                  <h4 class="card__title">刻线：一暗一亮的 1px</h4>
+                  <p class="card__text">成组区域共用一块底面，行与行之间只刻两条细线。整张卡片保持平整，不压印。</p>
+                </div>
+                <div class="card__foot"><span>阅读 6 分钟</span><span class="btn-text btn-text--ember">查看 <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></div>
+              </article>
+            </div>
+            <div class="specimen__foot">
+              <span>卡片圆角 16px；内部媒体块 11px；底部分隔用刻线。</span>
+              <span class="specimen__classes">.card · .card__media · .card__body · .card__foot</span>
+            </div>
+          </article>
+
+          <!-- List -->
+          <article class="specimen" id="c-list" data-specimen>
+            <header class="specimen__head">
+              <div>
+                <p class="micro">Content · 内容展示</p>
+                <h3 class="specimen__title">列表 <span>List</span></h3>
+              </div>
+              <button type="button" class="copy-btn" data-copy="demo"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span data-copy-label>复制结构</span></button>
+            </header>
+            <p class="specimen__desc">整块列表共用一块底面和一次顶部柔光，行与行之间只刻一暗一亮两条 1px。左侧图标是凹槽里的瓷质小块。</p>
+            <div class="specimen__stage" data-demo>
+              <ul class="list">
+                <li class="list__row">
+                  <span class="list__icon list__icon--ember" aria-hidden="true"><svg class="ic"><use href="#i-arrow-up"/></svg></span>
+                  <span class="list__main"><span class="list__title">玻璃按钮</span><span class="list__meta">操作 · 可按部件</span></span>
+                  <span class="list__side"><span class="tag tag--ember">操作</span><span>62px</span></span>
+                </li>
+                <li class="list__row">
+                  <span class="list__icon" aria-hidden="true"><svg class="ic"><use href="#i-sliders"/></svg></span>
+                  <span class="list__main"><span class="list__title">键面分段</span><span class="list__meta">表单 · 共享一块底面</span></span>
+                  <span class="list__side"><span class="tag">表单</span><span>94px</span></span>
+                </li>
+                <li class="list__row">
+                  <span class="list__icon" aria-hidden="true"><svg class="ic"><use href="#i-layers"/></svg></span>
+                  <span class="list__main"><span class="list__title">材质层级</span><span class="list__meta">规范 · 五层高度</span></span>
+                  <span class="list__side"><span class="tag">规范</span><span>5 层</span></span>
+                </li>
+                <li class="list__row">
+                  <span class="list__icon" aria-hidden="true"><svg class="ic"><use href="#i-info"/></svg></span>
+                  <span class="list__main"><span class="list__title">提示条</span><span class="list__meta">反馈 · 凹槽徽章</span></span>
+                  <span class="list__side"><span class="tag">反馈</span><span>4 态</span></span>
+                </li>
+              </ul>
+            </div>
+            <div class="specimen__foot">
+              <span>行内元素垂直居中；元信息单行截断；右侧数值使用等宽数字。</span>
+              <span class="specimen__classes">.list · .list__row · .list__icon · .list__main · .list__side</span>
+            </div>
+          </article>
+
+          <!-- Tags -->
+          <article class="specimen" id="c-tags" data-specimen>
+            <header class="specimen__head">
+              <div>
+                <p class="micro">Content · 内容展示</p>
+                <h3 class="specimen__title">标签与徽章 <span>Tag &amp; badge</span></h3>
+              </div>
+              <button type="button" class="copy-btn" data-copy="demo"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span data-copy-label>复制结构</span></button>
+            </header>
+            <p class="specimen__desc">标签是压进表面的小铭牌，用来标分类与状态；徽章是凸起的小计数，只用在需要提醒数量的地方。</p>
+            <div class="specimen__stage" data-demo>
+              <div class="demo-stack">
+                <div class="cluster">
+                  <span class="tag">默认</span>
+                  <span class="tag tag--ember">余烬</span>
+                  <span class="tag tag--moss">成功</span>
+                  <span class="tag tag--cobalt">信息</span>
+                  <span class="tag tag--ink">反白</span>
+                </div>
+                <div class="cluster">
+                  <span class="badge">3</span>
+                  <span class="badge">12</span>
+                  <span class="badge">99+</span>
+                  <span class="badge badge--quiet">8</span>
+                  <span class="btn-text">收件箱 <span class="badge">5</span></span>
+                </div>
+              </div>
+            </div>
+            <div class="specimen__foot">
+              <span>标签不超过 6 个汉字；状态标签用浅底深字，不用整块高饱和。</span>
+              <span class="specimen__classes">.tag · .tag--ember · .badge · .badge--quiet</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- ============ 03 Data ============ -->
+        <section class="cat" id="cat-data" data-spy-section>
+          <div class="cat__head">
+            <span class="cat__num">03</span>
+            <h2>数据</h2>
+            <span>Data</span>
+          </div>
+          <p class="cat__lede">数据靠对齐和等宽数字阅读。表面只做一件事：把表格和数值放进同一块安静的底面里。</p>
+
+          <!-- Table -->
+          <article class="specimen" id="c-table" data-specimen>
+            <header class="specimen__head">
+              <div>
+                <p class="micro">Data · 数据</p>
+                <h3 class="specimen__title">数据表 <span>Table</span></h3>
+              </div>
+              <button type="button" class="copy-btn" data-copy="demo"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span data-copy-label>复制结构</span></button>
+            </header>
+            <p class="specimen__desc">表头是一层很浅的底加一条刻线；数据行之间只有刻线，没有斑马纹。数字列右对齐并使用等宽数字。</p>
+            <div class="specimen__stage" data-demo>
+              <div class="table-wrap">
+                <table class="table">
+                  <thead>
+                    <tr><th>组件</th><th>分类</th><th class="num">示例</th><th class="num">高度</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><span class="cell-main"><span class="cell-dot cell-dot--ember"></span>玻璃按钮</span></td><td><span class="tag tag--ember">操作</span></td><td class="num">4 种饰面</td><td class="num">40 / 50 / 62</td></tr>
+                    <tr><td><span class="cell-main"><span class="cell-dot"></span>输入框</span></td><td><span class="tag">表单</span></td><td class="num">3 种状态</td><td class="num">44</td></tr>
+                    <tr><td><span class="cell-main"><span class="cell-dot"></span>分段选择</span></td><td><span class="tag">表单</span></td><td class="num">2–4 项</td><td class="num">94</td></tr>
+                    <tr><td><span class="cell-main"><span class="cell-dot"></span>提示条</span></td><td><span class="tag">反馈</span></td><td class="num">4 种语气</td><td class="num">自适应</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="specimen__foot">
+              <span>窄屏时表格横向滚动，外框保持圆角。</span>
+              <span class="specimen__classes">.table-wrap · .table · .num · .cell-main</span>
+            </div>
+          </article>
+
+          <!-- Stats -->
+          <article class="specimen" id="c-stats" data-specimen>
+            <header class="specimen__head">
+              <div>
+                <p class="micro">Data · 数据</p>
+                <h3 class="specimen__title">统计数值 <span>Stats</span></h3>
+              </div>
+              <button type="button" class="copy-btn" data-copy="demo"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span data-copy-label>复制结构</span></button>
+            </header>
+            <p class="specimen__desc">一个数字、一句标签、一条变化。数值用 30px 等宽数字，变化只用一个小箭头和状态色，不加底色块。</p>
+            <div class="specimen__stage" data-demo>
+              <div class="stats">
+                <div class="stat">
+                  <span class="stat__label">本月发布</span>
+                  <span class="stat__value">12</span>
+                  <span class="stat__delta"><svg class="ic" aria-hidden="true"><use href="#i-arrow-up"/></svg>3 较上月</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">平均构建时长</span>
+                  <span class="stat__value">1.8s</span>
+                  <span class="stat__delta stat__delta--down"><svg class="ic" aria-hidden="true"><use href="#i-arrow-up"/></svg>0.4s 较上周</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">规范覆盖率</span>
+                  <span class="stat__value">94%</span>
+                  <span class="stat__delta"><svg class="ic" aria-hidden="true"><use href="#i-arrow-up"/></svg>6% 较上月</span>
+                </div>
+              </div>
+            </div>
+            <div class="specimen__foot">
+              <span>下降为好事时也用绿色；颜色含义由业务决定，箭头方向表示数值变化。</span>
+              <span class="specimen__classes">.stats · .stat · .stat__value · .stat__delta</span>
+            </div>
+          </article>
+
+          <!-- Progress -->
+          <article class="specimen" id="c-progress" data-specimen>
+            <header class="specimen__head">
+              <div>
+                <p class="micro">Data · 数据</p>
+                <h3 class="specimen__title">进度条 <span>Progress</span></h3>
+              </div>
+              <button type="button" class="copy-btn" data-copy="demo"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span data-copy-label>复制结构</span></button>
+            </header>
+            <p class="specimen__desc">轨道是浅凹的槽，填充是凸起的条。只有「正在完成的事」用余烬色，其余用墨色。</p>
+            <div class="specimen__stage" data-demo>
+              <div class="demo-stack" style="max-width:420px;margin:0 auto">
+                <div class="progress">
+                  <div class="progress__head"><span>规范覆盖率</span><span class="progress__value">68%</span></div>
+                  <div class="progress__track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68" aria-label="规范覆盖率"><span class="progress__bar" style="--value:68%"></span></div>
+                </div>
+                <div class="progress progress--ink">
+                  <div class="progress__head"><span>组件迁移</span><span class="progress__value">42%</span></div>
+                  <div class="progress__track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="42" aria-label="组件迁移"><span class="progress__bar" style="--value:42%"></span></div>
+                </div>
+              </div>
+            </div>
+            <div class="specimen__foot">
+              <span>进度条用 <code>role="progressbar"</code> 和 <code>aria-valuenow</code> 暴露数值。</span>
+              <span class="specimen__classes">.progress · .progress__track · .progress__bar</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- ============ 04 Forms ============ -->
+        <section class="cat" id="cat-form" data-spy-section>
+          <div class="cat__head">
+            <span class="cat__num">04</span>
+            <h2>表单</h2>
+            <span>Forms</span>
+          </div>
+          <p class="cat__lede">输入是浅槽，选择是键面。槽越浅越好：一条内阴影、一条边线，聚焦时边线转成余烬色。</p>
+
+          <!-- Input -->
+          <article class="specimen" id="c-input" data-specimen>
+            <header class="specimen__head">
+              <div>
+                <p class="micro">Form · 表单</p>
+                <h3 class="specimen__title">输入框 <span>Input</span></h3>
+              </div>
+              <button type="button" class="copy-btn" data-copy="demo"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span data-copy-label>复制结构</span></button>
+            </header>
+            <p class="specimen__desc">标签在上，提示在下，错误替换提示。输入框本身是浅凹的槽，不加纹理、不压印文字。</p>
+            <div class="specimen__stage" data-demo>
+              <div class="demo-grid-2">
+                <label class="field">
+                  <span class="field__label">邮箱 <span>必填</span></span>
+                  <input class="field-input" type="email" placeholder="name@example.com" autocomplete="email">
+                  <span class="field__hint">只用来发送构建通知。</span>
+                </label>
+                <label class="field has-error">
+                  <span class="field__label">显示名称 <span>必填</span></span>
+                  <input class="field-input" type="text" placeholder="输入显示名称" value="" aria-invalid="true" aria-describedby="input-error-demo">
+                  <span class="field__error" id="input-error-demo">显示名称不能为空。</span>
+                </label>
+                <label class="field">
+                  <span class="field__label">工作区 ID</span>
+                  <input class="field-input" type="text" value="ws_8f2c" disabled>
+                  <span class="field__hint">由系统生成，不能修改。</span>
+                </label>
+                <label class="field">
+                  <span class="field__label">说明 <span>可选</span></span>
+                  <textarea class="field-textarea" placeholder="写一句给同事的说明…"></textarea>
+                </label>
+              </div>
+            </div>
+            <div class="specimen__foot">
+              <span>聚焦：边线转余烬色并出现 3px 柔光；错误：边线转错误色，提示替换为错误文案。</span>
+              <span class="specimen__classes">.field · .field-input · .field-textarea · .has-error</span>
+            </div>
+          </article>
+
+          <!-- Search -->
+          <article class="specimen" id="c-search" data-specimen>
+            <header class="specimen__head">
+              <div>
+                <p class="micro">Form · 表单</p>
+                <h3 class="specimen__title">搜索框 <span>Search</span></h3>
+              </div>
+              <button type="button" class="copy-btn" data-copy="demo"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span data-copy-label>复制结构</span></button>
+            </header>
+            <p class="specimen__desc">搜索槽比普通输入更高（50px），左侧放图标，右侧只配一个余烬色主操作。窄屏时按钮换到下一行。</p>
+            <div class="specimen__stage" data-demo>
+              <form class="search demo-wide" data-sample-search style="margin:0 auto">
+                <label class="search__slot">
+                  <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+                  <input class="field-input" type="search" name="q" placeholder="搜索组件、规范或模板…" aria-label="搜索示例">
+                </label>
+                <button type="submit" class="tac-btn tac-btn--ember"><span class="tac-btn__label">搜索</span></button>
+              </form>
+            </div>
+            <div class="specimen__foot">
+              <span data-status aria-live="polite">输入关键词后按 Enter 或点击搜索。</span>
+              <span class="specimen__classes">.search · .search__slot · .field-input</span>
+            </div>
+          </article>
+
+          <!-- Select -->
+          <article class="specimen" id="c-select" data-specimen>
+            <header class="specimen__head">
+              <div>
+                <p class="micro">Form · 表单</p>
+                <h3 class="specimen__title">下拉选择 <span>Select</span></h3>
+              </div>
+              <button type="button" class="copy-btn" data-copy="demo"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span data-copy-label>复制结构</span></button>
+            </header>
+            <p class="specimen__desc">用原生 <code>&lt;select&gt;</code> 保留系统菜单和键盘行为，只把外观做成与输入框相同的浅槽，右侧放一个静态箭头。</p>
+            <div class="specimen__stage" data-demo>
+              <div class="demo-grid-2">
+                <label class="field">
+                  <span class="field__label">分类</span>
+                  <select class="field-select">
+                    <option>全部分类</option>
+                    <option>基础</option>
+                    <option>表单</option>
+                    <option>反馈</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span class="field__label">排序 <span>可选</span></span>
+                  <select class="field-select" disabled>
+                    <option>最近更新</option>
+                  </select>
+                  <span class="field__hint">禁用状态整体降到 55% 不透明度。</span>
+                </label>
+              </div>
+            </div>
+            <div class="specimen__foot">
+              <span>选项超过 8 个时改用可搜索的选择器，不要在下拉里塞滚动长列表。</span>
+              <span class="specimen__classes">.field-select</span>
+            </div>
+          </article>
+
+          <!-- Choice -->
+          <article class="specimen" id="c-choice" data-specimen>
+            <header class="specimen__head">
+              <div>
+                <p class="micro">Form · 表单</p>
+                <h3 class="specimen__title">单选与复选 <span>Radio &amp; checkbox</span></h3>
+              </div>
+              <button type="button" class="copy-btn" data-copy="demo"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span data-copy-label>复制结构</span></button>
+            </header>
+            <p class="specimen__desc">未选是浅凹的小槽，选中是一枚压进槽里的余烬色小键。用原生 input，键盘与读屏行为保持不变。</p>
+            <div class="specimen__stage" data-demo>
+              <div class="demo-grid-2">
+                <div class="demo-stack" role="radiogroup" aria-label="界面密度">
+                  <p class="micro">界面密度 · 单选</p>
+                  <label class="choice"><input type="radio" name="density-demo"><span class="choice__box" aria-hidden="true"></span><span class="choice__text">舒展</span></label>
+                  <label class="choice"><input type="radio" name="density-demo" checked><span class="choice__box" aria-hidden="true"></span><span class="choice__text">标准</span></label>
+                  <label class="choice"><input type="radio" name="density-demo"><span class="choice__box" aria-hidden="true"></span><span class="choice__text">紧凑</span></label>
+                </div>
+                <div class="demo-stack">
+                  <p class="micro">通知 · 复选</p>
+                  <label class="choice"><input type="checkbox" checked><span class="choice__box" aria-hidden="true"></span><span class="choice__text">构建完成时通知我</span></label>
+                  <label class="choice"><input type="checkbox"><span class="choice__box" aria-hidden="true"></span><span class="choice__text">每周摘要</span></label>
+                  <label class="choice"><input type="checkbox" disabled><span class="choice__box" aria-hidden="true"></span><span class="choice__text">产品更新（暂不可用）</span></label>
+                </div>
+              </div>
+            </div>
+            <div class="specimen__foot">
+              <span>选项 2–5 个用单选或复选；超过 5 个用下拉；互斥且只有 2–4 个时优先用分段选择。</span>
+              <span class="specimen__classes">.choice · .choice__box · .choice__text</span>
+            </div>
+          </article>
+
+          <!-- Segmented -->
+          <article class="specimen" id="c-segmented" data-specimen>
+            <header class="specimen__head">
+              <div>
+                <p class="micro">Form · 表单</p>
+                <h3 class="specimen__title">分段选择 <span>Segmented keys</span></h3>
+              </div>
+              <button type="button" class="copy-btn" data-copy="demo"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span data-copy-label>复制结构</span></button>
+            </header>
+            <p class="specimen__desc">一块键面，一道共享渐变。选中的键压进表面，其余键保持凸起；纹理、顶光与刻线贯穿整组，不在格子里重新开始。</p>
+            <div class="specimen__stage" data-demo>
+              <div class="demo-narrow">
+                <div class="keypanel keypanel--segmented" data-cols="3" data-segmented data-status-label="计费周期" role="group" aria-label="计费周期">
+                  <button type="button" class="tcell tkey is-selected" data-value="月付" aria-pressed="true"><span class="tkey__label">月付</span></button>
+                  <button type="button" class="tcell tkey" data-value="年付" aria-pressed="false"><span class="tkey__label">年付</span></button>
+                  <button type="button" class="tcell tkey" data-value="终身" aria-pressed="false"><span class="tkey__label">终身</span></button>
+                </div>
+              </div>
+            </div>
+            <div class="specimen__foot">
+              <span data-status aria-live="polite">计费周期：月付</span>
+              <span class="specimen__classes">.keypanel · .keypanel--segmented · .tcell.tkey · .is-selected</span>
+            </div>
+          </article>
+
+          <!-- Toggle -->
+          <article class="specimen" id="c-toggle" data-specimen>
+            <header class="specimen__head">
+              <div>
+                <p class="micro">Form · 表单</p>
+                <h3 class="specimen__title">开关 <span>Toggle</span></h3>
+              </div>
+              <button type="button" class="copy-btn" data-copy="demo"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span data-copy-label>复制结构</span></button>
+            </header>
+            <p class="specimen__desc">左边是压印读数与一枚指示灯，右边是坐在浅槽里的瓷质摇杆。整块右侧都是开关的点击区。</p>
+            <div class="specimen__stage" data-demo>
+              <div class="demo-narrow">
+                <div class="keypanel keypanel--toggle" data-cols="2" data-toggle data-status-label="夜间模式" data-on="开" data-off="关">
+                  <div class="tcell tkey--readout">
+                    <span class="tkey__label">夜间模式</span>
+                    <span class="tkey__meta"><span class="tkey__led" aria-hidden="true"></span><span data-toggle-state>关</span></span>
+                  </div>
+                  <button type="button" class="tcell tkey tkey--switch" role="switch" aria-checked="false" aria-label="夜间模式">
+                    <span class="rocker" aria-hidden="true"><span class="rocker__knob"><span class="rocker__grip"></span></span></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="specimen__foot">
+              <span data-status aria-live="polite">夜间模式：关</span>
+              <span class="specimen__classes">.keypanel--toggle · .rocker · [role="switch"]</span>
+            </div>
+          </article>
+
+          <!-- Stepper -->
+          <article class="specimen" id="c-stepper" data-specimen>
+            <header class="specimen__head">
+              <div>
+                <p class="micro">Form · 表单</p>
+                <h3 class="specimen__title">步进器 <span>Stepper</span></h3>
+              </div>
+              <button type="button" class="copy-btn" data-copy="demo"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span data-copy-label>复制结构</span></button>
+            </header>
+            <p class="specimen__desc">三格的键面：中间是读数，两侧是减与加。到达 <code>data-min</code> 或 <code>data-max</code> 时，对应按键自动禁用。</p>
+            <div class="specimen__stage" data-demo>
+              <div class="demo-narrow">
+                <div class="keypanel keypanel--stepper" data-cols="3" data-stepper data-min="1" data-max="8" data-status-label="席位" role="group" aria-label="席位数">
+                  <button type="button" class="tcell tkey" data-step="-1"><svg class="tkey__icon tkey__icon--line" aria-hidden="true"><use href="#i-minus"/></svg><span class="tkey__label">减少</span></button>
+                  <div class="tcell tstep__display">
+                    <span class="tstep__label">席位</span>
+                    <output class="tstep__value" data-step-value aria-live="polite">2</output>
+                  </div>
+                  <button type="button" class="tcell tkey" data-step="1"><svg class="tkey__icon tkey__icon--line" aria-hidden="true"><use href="#i-plus"/></svg><span class="tkey__label">增加</span></button>
+                </div>
+              </div>
+            </div>
+            <div class="specimen__foot">
+              <span data-status aria-live="polite">席位：2</span>
+              <span class="specimen__classes">.keypanel--stepper · .tstep__display · [data-step]</span>
+            </div>
+          </article>
+
+          <!-- Slider -->
+          <article class="specimen" id="c-slider" data-specimen>
+            <header class="specimen__head">
+              <div>
+                <p class="micro">Form · 表单</p>
+                <h3 class="specimen__title">滑杆 <span>Slider</span></h3>
+              </div>
+              <button type="button" class="copy-btn" data-copy="demo"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span data-copy-label>复制结构</span></button>
+            </header>
+            <p class="specimen__desc">轨道是浅槽，已填充部分是凸起的余烬条，滑块是瓷质圆钮。原生 range 输入，方向键、Home / End 都可用。</p>
+            <div class="specimen__stage" data-demo>
+              <div class="demo-narrow">
+                <div class="slider" data-slider-scope>
+                  <div class="slider__head"><span>圆角尺度</span><span class="slider__value" data-slider-value>12px</span></div>
+                  <input class="slider__input" type="range" min="0" max="24" value="12" data-slider data-suffix="px" aria-label="圆角尺度示例">
+                </div>
+              </div>
+            </div>
+            <div class="specimen__foot">
+              <span>数值显示在标签右侧并保持等宽；拖动时只更新数值，不跳布局。</span>
+              <span class="specimen__classes">.slider · .slider__input · .slider__value</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- ============ 05 Actions ============ -->
+        <section class="cat" id="cat-action" data-spy-section>
+          <div class="cat__head">
+            <span class="cat__num">05</span>
+            <h2>操作</h2>
+            <span>Actions</span>
+          </div>
+          <p class="cat__lede">凸起只留给可按的部件。玻璃按钮承担主操作与次操作，文字按钮和图标按钮处理轻量动作，键面面板承担成组的工具。</p>
+
+          <!-- Glass button -->
+          <article class="specimen" id="c-glass" data-specimen>
+            <header class="specimen__head">
+              <div>
+                <p class="micro">Action · 操作</p>
+                <h3 class="specimen__title">玻璃按钮 <span>Glass button</span></h3>
+              </div>
+              <button type="button" class="copy-btn" data-copy="demo"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span data-copy-label>复制结构</span></button>
+            </header>
+            <p class="specimen__desc">玻璃边框包着一块模压饰面，右侧嵌一枚凹陷徽章。四种饰面、三种高度；悬停抬 2px 并带跟随光斑，按下缩到 0.972 并下沉 1px。</p>
+            <div class="specimen__stage" data-demo>
+              <div class="demo-stack">
+                <div class="demo-row">
+                  <button type="button" class="tac-btn tac-btn--ember tac-btn--lg"><span class="tac-btn__label">保存更改</span><span class="tac-btn__badge"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span></button>
+                  <button type="button" class="tac-btn tac-btn--porcelain tac-btn--lg"><span class="tac-btn__label">查看详情</span><span class="tac-btn__badge"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></button>
+                  <button type="button" class="tac-btn tac-btn--porcelain tac-btn--lg tac-btn--icon" aria-label="返回"><svg class="ic" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+                </div>
+                <div class="demo-row">
+                  <button type="button" class="tac-btn tac-btn--ember tac-btn--sm"><span class="tac-btn__label">发布</span><span class="tac-btn__badge"><svg class="ic" aria-hidden="true"><use href="#i-arrow-up"/></svg></span></button>
+                  <button type="button" class="tac-btn tac-btn--porcelain tac-btn--sm"><span class="tac-btn__label">预览</span><span class="tac-btn__badge"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></button>
+                  <button type="button" class="tac-btn tac-btn--graphite tac-btn--sm"><span class="tac-btn__label">导出</span><span class="tac-btn__badge"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg></span></button>
+                  <button type="button" class="tac-btn tac-btn--cobalt tac-btn--sm"><span class="tac-btn__label">分享</span><span class="tac-btn__badge"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></span></button>
+                  <button type="button" class="tac-btn tac-btn--ember tac-btn--sm" disabled><span class="tac-btn__label">已禁用</span><span class="tac-btn__badge"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span></button>
+                </div>
+                <div class="demo-row">
+                  <button type="button" class="tac-btn tac-btn--porcelain tac-btn--sm is-hover"><span class="tac-btn__label">悬停</span></button>
+                  <button type="button" class="tac-btn tac-btn--porcelain tac-btn--sm is-active"><span class="tac-btn__label">按下</span></button>
+                  <button type="button" class="tac-btn tac-btn--porcelain tac-btn--sm is-focus"><span class="tac-btn__label">焦点</span></button>
+                </div>
+              </div>
+            </div>
+            <div class="specimen__foot">
+              <span>一个视区只放一个 ember 主按钮；porcelain 用于次操作，graphite 用于中性，cobalt 用于强调。</span>
+              <span class="specimen__classes">.tac-btn · --ember · --porcelain · --graphite · --cobalt · --sm / --lg</span>
+            </div>
+          </article>
+
+          <!-- Text and icon buttons -->
+          <article class="specimen" id="c-text-btn" data-specimen>
+            <header class="specimen__head">
+              <div>
+                <p class="micro">Action · 操作</p>
+                <h3 class="specimen__title">文字与图标按钮 <span>Text &amp; icon buttons</span></h3>
+              </div>
+              <button type="button" class="copy-btn" data-copy="demo"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span data-copy-label>复制结构</span></button>
+            </header>
+            <p class="specimen__desc">轻量动作用文字按钮，只有图标的地方用 36px 图标按钮。它们保持平整，悬停只加很浅的底，按下才出现内阴影。</p>
+            <div class="specimen__stage" data-demo>
+              <div class="cluster">
+                <button type="button" class="btn-text">查看全部 <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+                <button type="button" class="btn-text btn-text--ember">保存草稿</button>
+                <button type="button" class="icon-btn" aria-label="复制"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></button>
+                <button type="button" class="icon-btn" aria-label="下载"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg></button>
+                <button type="button" class="icon-btn" aria-label="删除" disabled><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></button>
+              </div>
+            </div>
+            <div class="specimen__foot">
+              <span>图标按钮必须有 <code>aria-label</code>；文字按钮用于「查看全部」「跳过」这类不改变主流程的动作。</span>
+              <span class="specimen__classes">.btn-text · .btn-text--ember · .icon-btn</span>
+            </div>
+          </article>
+
+          <!-- Keypad -->
+          <article class="specimen" id="c-keypad" data-specimen>
+            <header class="specimen__head">
+              <div>
+                <p class="micro">Action · 操作</p>
+                <h3 class="specimen__title">键面面板 <span>Key panel</span></h3>
+              </div>
+              <button type="button" class="copy-btn" data-copy="demo"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span data-copy-label>复制结构</span></button>
+            </header>
+            <p class="specimen__desc">六枚工具键共用一块键面：一道从上到下的渐变、一暗一亮的刻线、带阴影的图标、压印标签、4px 纹理和顶部柔光。按一下任意键看按下状态。</p>
+            <div class="specimen__stage" data-demo>
+              <div class="demo-center">
+                <div class="keypanel keypanel--pad demo-wide" data-cols="3" data-keypad role="group" aria-label="工具键面">
+                  <button type="button" class="tcell tkey" data-key="撤销"><svg class="tkey__icon tkey__icon--line" aria-hidden="true"><use href="#i-undo"/></svg><span class="tkey__label">撤销</span></button>
+                  <button type="button" class="tcell tkey" data-key="重做"><svg class="tkey__icon tkey__icon--line" aria-hidden="true"><use href="#i-redo"/></svg><span class="tkey__label">重做</span></button>
+                  <button type="button" class="tcell tkey" data-key="复制"><svg class="tkey__icon tkey__icon--line" aria-hidden="true"><use href="#i-copy"/></svg><span class="tkey__label">复制</span></button>
+                  <button type="button" class="tcell tkey" data-key="下载"><svg class="tkey__icon tkey__icon--line" aria-hidden="true"><use href="#i-download"/></svg><span class="tkey__label">下载</span></button>
+                  <button type="button" class="tcell tkey" data-key="删除"><svg class="tkey__icon tkey__icon--line" aria-hidden="true"><use href="#i-trash"/></svg><span class="tkey__label">删除</span></button>
+                  <button type="button" class="tcell tkey" data-key="设置"><svg class="tkey__icon tkey__icon--line" aria-hidden="true"><use href="#i-sliders"/></svg><span class="tkey__label">设置</span></button>
+                </div>
+              </div>
+            </div>
+            <div class="specimen__foot">
+              <span data-status aria-live="polite">按下一个键查看状态</span>
+              <span class="specimen__classes">.keypanel--pad · .tkey__icon--line · .tkey__label</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- ============ 06 Feedback ============ -->
+        <section class="cat" id="cat-feedback" data-spy-section>
+          <div class="cat__head">
+            <span class="cat__num">06</span>
+            <h2>反馈</h2>
+            <span>Feedback</span>
+          </div>
+          <p class="cat__lede">反馈只说发生了什么、下一步做什么。图标放在凹槽徽章里，正文保持平整，语气靠图标颜色和标题区分。</p>
+
+          <!-- Notes -->
+          <article class="specimen" id="c-notes" data-specimen>
+            <header class="specimen__head">
+              <div>
+                <p class="micro">Feedback · 反馈</p>
+                <h3 class="specimen__title">提示条 <span>Inline notes</span></h3>
+              </div>
+              <button type="button" class="copy-btn" data-copy="demo"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span data-copy-label>复制结构</span></button>
+            </header>
+            <p class="specimen__desc">四种语气：信息、成功、警示、错误。只有图标换颜色，整条提示不加彩色底，避免页面被状态色淹没。</p>
+            <div class="specimen__stage" data-demo>
+              <div class="demo-stack">
+                <div class="note note--info">
+                  <span class="note__icon" aria-hidden="true"><svg class="ic"><use href="#i-info"/></svg></span>
+                  <div class="note__body"><strong>构建已排队</strong>当前有 2 个任务在等待，预计 3 分钟后开始。</div>
+                </div>
+                <div class="note note--success">
+                  <span class="note__icon" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span>
+                  <div class="note__body"><strong>更改已保存</strong>规范、组件与模板三个页面已同步。</div>
+                </div>
+                <div class="note note--warn">
+                  <span class="note__icon" aria-hidden="true"><svg class="ic"><use href="#i-alert"/></svg></span>
+                  <div class="note__body"><strong>即将达到配额</strong>本月还剩 8 次构建，超出后需要升级方案。</div>
+                </div>
+                <div class="note note--danger">
+                  <span class="note__icon" aria-hidden="true"><svg class="ic"><use href="#i-x"/></svg></span>
+                  <div class="note__body"><strong>发布失败</strong>校验未通过：有 2 个页面缺少标题。</div>
+                </div>
+              </div>
+            </div>
+            <div class="specimen__foot">
+              <span>提示条放在相关操作旁边，不放到页面顶部；可关闭的提示把关闭按钮放在右侧。</span>
+              <span class="specimen__classes">.note · .note--info · .note__icon · .note__body</span>
+            </div>
+          </article>
+
+          <!-- Empty -->
+          <article class="specimen" id="c-empty" data-specimen>
+            <header class="specimen__head">
+              <div>
+                <p class="micro">Feedback · 反馈</p>
+                <h3 class="specimen__title">空状态 <span>Empty state</span></h3>
+              </div>
+              <button type="button" class="copy-btn" data-copy="demo"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span data-copy-label>复制结构</span></button>
+            </header>
+            <p class="specimen__desc">图标坐进一块凹槽里，下面一句说明和一个明确的下一步。没有结果时不要说「出错了」，要说怎么才能有结果。</p>
+            <div class="specimen__stage" data-demo>
+              <div class="empty">
+                <span class="empty__well" aria-hidden="true"><svg class="ic"><use href="#i-inbox"/></svg></span>
+                <h4>还没有匹配的结果</h4>
+                <p>换一个关键词，或清除筛选条件再看看。</p>
+                <button type="button" class="tac-btn tac-btn--porcelain tac-btn--sm"><span class="tac-btn__label">清除筛选</span></button>
+              </div>
+            </div>
+            <div class="specimen__foot">
+              <span>空状态只给一个主操作；列表、搜索与筛选共用同一个组件。</span>
+              <span class="specimen__classes">.empty · .empty__well</span>
+            </div>
+          </article>
+
+          <!-- Loading -->
+          <article class="specimen" id="c-loading" data-specimen>
+            <header class="specimen__head">
+              <div>
+                <p class="micro">Feedback · 反馈</p>
+                <h3 class="specimen__title">加载状态 <span>Loading</span></h3>
+              </div>
+              <button type="button" class="copy-btn" data-copy="demo"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span data-copy-label>复制结构</span></button>
+            </header>
+            <p class="specimen__desc">骨架沿用列表的形状，只把文字换成浅槽里的扫光。提交中的按钮保持宽度并禁用，避免布局跳动和重复提交。</p>
+            <div class="specimen__stage" data-demo>
+              <div class="demo-stack" style="max-width:420px;margin:0 auto">
+                <div class="list" aria-hidden="true">
+                  <div class="list__row">
+                    <span class="skeleton skeleton--row"><span class="skeleton skeleton__avatar"></span><span class="skeleton__lines"><span class="skeleton" style="width:58%"></span><span class="skeleton" style="width:34%"></span></span></span>
+                  </div>
+                  <div class="list__row">
+                    <span class="skeleton skeleton--row"><span class="skeleton skeleton__avatar"></span><span class="skeleton__lines"><span class="skeleton" style="width:44%"></span><span class="skeleton" style="width:28%"></span></span></span>
+                  </div>
+                  <div class="list__row">
+                    <span class="skeleton skeleton--row"><span class="skeleton skeleton__avatar"></span><span class="skeleton__lines"><span class="skeleton" style="width:66%"></span><span class="skeleton" style="width:40%"></span></span></span>
+                  </div>
+                </div>
+                <div class="cluster">
+                  <button type="button" class="tac-btn tac-btn--porcelain" disabled><span class="tac-btn__label">正在保存…</span></button>
+                  <span class="micro">提交中 · 禁用并保持宽度</span>
+                </div>
+              </div>
+            </div>
+            <div class="specimen__foot">
+              <span>系统开启「减少动态效果」时，扫光停止，骨架保持静止的浅槽。</span>
+              <span class="specimen__classes">.skeleton · .skeleton--row · .skeleton__avatar</span>
+            </div>
+          </article>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap site-foot__inner">
+      <div class="site-foot__top">
+        <div class="site-foot__brand">
+          <a class="brand" href="index.html" aria-label="Tactile UI 首页">
+            <span class="brand__mark" aria-hidden="true"></span>
+            <span class="brand__name">Tactile UI</span>
+          </a>
+          <p>一套克制的轻拟物 Web 设计系统。底面平整，光从上方来，只有可按的部件才凸起。</p>
+        </div>
+        <div class="site-foot__cols">
+          <div class="site-foot__col">
+            <p class="micro">设计规范</p>
+            <a href="foundations.html#color">色彩</a>
+            <a href="foundations.html#type">字体</a>
+            <a href="foundations.html#space">间距与圆角</a>
+            <a href="foundations.html#material">材质层级</a>
+            <a href="foundations.html#motion">动效</a>
+          </div>
+          <div class="site-foot__col">
+            <p class="micro">组件</p>
+            <a href="components.html#cat-nav">导航</a>
+            <a href="components.html#cat-form">表单</a>
+            <a href="components.html#cat-action">操作</a>
+            <a href="components.html#cat-feedback">反馈</a>
+          </div>
+          <div class="site-foot__col">
+            <p class="micro">页面模板</p>
+            <a href="templates.html#tpl-detail">内容详情页</a>
+            <a href="templates.html#tpl-list">列表与筛选页</a>
+            <a href="templates.html#tpl-settings">设置表单页</a>
+          </div>
+        </div>
+      </div>
+      <div class="site-foot__bottom">
+        <span>© 2026 Tactile UI · MITNC-1.0</span>
+        <span>原生 CSS 与 JS，无构建步骤</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

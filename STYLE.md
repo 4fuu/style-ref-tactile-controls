@@ -1,55 +1,168 @@
-# Tactile UI
+# Tactile UI 设计规范
 
-A visual style study in two restrained control families: a glass-bezel button rebuilt from one reference reel, and a keyed surface system built from another. Both keep the chrome quiet and let a few shared rules do the work.
+Tactile UI 是一套可复用的轻拟物 Web 设计系统。它不追求把界面做得像实物，而是借一点触感：底面平整，光从上方来，只有可按的部件才凸起。质感服务于层级和可操作性，不做装饰。
 
-## What to study
+页面本身（`index.html`、`foundations.html`、`components.html`、`templates.html`）就是按这套规范搭的，可以直接对照。
 
-**Glass button — rim, face, badge**
+## 三条原则
 
-- Two nested layers: a cool glass bezel with a top sheen and bottom edge, around a moulded colour surface that carries its own top-left light.
-- The badge is a recessed circle, not a floating icon pill; its size is tied to the button height so all three sizes read as one family.
-- Four finishes: ember (`#ce451c`) for the primary action, porcelain (`#fbfbfa`) for neutral, graphite (`#1f2024`) for secondary, cobalt (`#2c57c9`) for emphasis.
-- Motion is small: a 2px hover lift with a cursor-following glint; press scales to `0.972` and travels 1px.
+1. **底面平整。** 页面、正文、卡片内容都不压印、不加文字阴影。层次先靠留白、字阶和图像。
+2. **成组才打光。** 一组内容共用一块面板和一次顶部柔光；接缝只用一暗一亮两条 1px 刻线。
+3. **凸起代表可以按。** 凸起只留给按钮、键面按键和滑块；按下时收影下沉，松开回弹。
 
-**Keyed surface — one slab, many keys**
+## 材质层级
 
-- One gradient runs across the whole panel: `#e9e9e7` at the top through `#dfdfdc` to `#d2d1ce` at the bottom. Cells stay transparent so the gradient never restarts.
-- Grooves are a dark 1px line with a 1px highlight just below or beside it, not borders on every key.
-- Icons use a top-to-bottom grey gradient (`#3d3d3b` to `#7b7b77`); labels use letterpress shading, dark above and light 1px below.
-- Texture is a faint 4px horizontal stripe across the whole panel, so stripes stay aligned across keys.
-- Light is soft from above and fades toward the corners.
-- Emboss is adjustable: `--r` runs from 0 (Flat: no inner bevel, tight shadow, lighter texture) to 1 (Realistic: 3px top highlight, inset bottom shadow, stronger texture and panel shadow). One range input drives every keyed panel.
-- No extra ornament: no colour icons, no dividers beyond grooves, no raised cards inside a panel.
+| 层级 | 名称 | 用途 | 做法 | 不要用于 |
+| --- | --- | --- | --- | --- |
+| L0 | 底面 Ground | 页面背景、正文区 | 纸色平铺，无投影、无纹理 | 加内阴影或纸纹贴图 |
+| L1 | 面板 Panel | 卡片、列表、表格、规格表、键面面板 | 一次顶部柔光（顶部亮线 + 轻微渐变），外圈 1px 柔边；行间刻线 | 整块压印、悬浮阴影 |
+| L2 | 凹槽 Recess | 输入框、文本域、下拉、搜索槽、滑轨、进度槽、复选框 | 内阴影 1–6px + 1px 边线；聚焦时边线转余烬色 | 加纹理、加浮雕、加深色粗边 |
+| L3 | 凸起 Raised | 玻璃按钮、键面按键、滑块钮、标签徽章 | 顶缘高光 + 底缘暗线 + 短投影；按下时收影并下沉 1px | 卡片、区域容器、正文、装饰图形 |
+| L4 | 浮层 Float | 菜单、气泡、提示卡、预览浮标 | 更大更软的投影，离开底面 | 常驻内容区 |
 
-## Type, colour and space
+**光向只有一盏：从上方照。** 所有高光在上缘，所有暗线在下缘或右缘。
 
-- Inter across UI and docs; 14px base, sentence-case headings, no tracking tricks.
-- Docs chrome: white ground (`#ffffff`), hairline borders (`#e5e5e3`), warm grey stage (`#f5f5f4`), one ember accent (`#c9451c`).
-- Keyed stages use near-black (`#131315`) so the light grey slab reads as a photographed object.
-- Panels keep a 3:2 or short-row proportion; the radius is only 5px so the slab stays tool-like, not pill-shaped.
-- Buttons come in 40 / 50 / 62px heights; the icon badge takes roughly 62% of the button height.
+**刻线规则：** 先画 1px 深色线（`rgba(64, 52, 36, 0.12)` 或更深），紧贴下方/右侧画 1px 亮线（`rgba(255, 255, 255, 0.85)`）。列表行、表格行、卡片页脚、页脚分隔都使用同一条规则。
 
-## Interaction
+## 色彩
 
-- Buttons and keys are native `<button>` elements; every keyed control works by Tab, Enter and Space. The fader is a native range input with Home, End and Arrow keys.
-- Media panel: Previous and Next wrap tracks, Pause/Play swaps icon and label, Mute shows a pressed key, volume steps 0–10 and mutes at 0.
-- Segmented keys leave the selected key pressed into the surface; the stepper stops at its `data-min` / `data-max` and disables the outer key; the toggle uses `role="switch"` with `aria-checked`.
-- Hover only highlights on devices with hover; touch gets pressed states without sticky hover.
-- Reduced-motion mode removes transitions; nothing depends on animation to be understood.
+| 令牌 | 值 | 用途 |
+| --- | --- | --- |
+| `--paper` | `#f1eee8` | 页面底面 |
+| `--surface` | `#fbfaf7` | 卡片、面板底色 |
+| `--ink` | `#1b1a18` | 标题与主要文字 |
+| `--ink-2` | `#4c4943` | 正文与次要标题 |
+| `--ink-3` | `#7a756b` | 辅助说明、元信息 |
+| `--ink-4` | `#a39d92` | 占位符与最弱提示 |
+| `--line` | `#e3ded4` | 外圈边线与分隔 |
+| `--ember` | `#ce451c` | 主操作、选中标记、焦点环 |
+| `--ember-deep` | `#a6360f` | 文字链接与浅底上的余烬文字 |
+| `--cobalt` | `#2f62dd` | 信息类图标与链接强调 |
+| `--moss` | `#2f7a52` | 成功状态 |
+| `--amber` | `#96610f` | 警示状态 |
+| `--rust` | `#b23a2b` | 错误状态 |
+| 键面渐变 | `#e9e9e7 → #dfdfdc → #d2d1ce` | 键面面板专用，不用于页面 |
 
-## Media
+**用量比例（面积）：** 底面约 64%，表面约 18%，文字约 10%，主操作约 5%，链接与信息约 3%。
 
-- [Interaction demo](examples/media/demo.mp4) · [GIF preview](examples/media/demo.gif) · 19 seconds · 1280 × 900 · 20 fps
-- [Overview](examples/media/overview.jpg) · [Media panel](examples/media/media-panel.jpg) · [Mobile media panel](examples/media/mobile-media.png)
-- [Flat](examples/media/realism-flat.jpg) and [Realistic](examples/media/realism-realistic.jpg)
-- [Keyed controls](examples/media/keyed-controls.jpg) · [Surface rules](examples/media/surface-rules.jpg)
+**用色边界：**
 
-## View
+- 余烬色只给主操作、选中标记和焦点环；同一个视区只出现一次 ember 主按钮。
+- 状态色只用于对应状态的图标、标签与提示条图标，不做大面积铺底。
+- 键面渐变是独立材质，不要拿来当普通卡片背景。
 
-Serve the repository root with any static file server:
+## 字体
 
-```bash
-python3 -m http.server 8080
+- 拉丁字母与数字：Inter（`assets/fonts/inter-latin.woff2`）；中文回落到 Noto Sans SC / PingFang SC / 微软雅黑。
+- 正文 16px / 1.65 / 400；标题 600 字重并收紧字距；正文单行不超过 66 个字符。
+- 价格、时间、进度、统计值使用 `font-variant-numeric: tabular-nums`；令牌名与代码使用等宽字体。
+- 不使用伪粗体、斜体中文和文字阴影（键面压印标签除外）。
+
+| 名称 | 字号 / 行高 | 字重 | 字距 |
+| --- | --- | --- | --- |
+| Display | 40 / 1.1 | 600 | -0.038em |
+| H1 | 31 / 1.16 | 600 | -0.032em |
+| H2 | 23 / 1.2 | 600 | -0.02em |
+| H3 | 18 / 1.3 | 600 | -0.015em |
+| Body | 16 / 1.65 | 400 | -0.005em |
+| Small | 13.5 / 1.55 | 400 | 0 |
+| Micro | 11.5 / 1.3 | 600 | 0.09em（大写） |
+
+## 间距与圆角
+
+- 间距基准 4px：4 / 8 / 12 / 16 / 24 / 32 / 48 / 64。
+- 圆角按用途区分：键面 5px，输入与凹槽 10px，列表与面板 14px，卡片 16px，预览框 20px，按钮为 999px 胶囊。
+- 卡片内边距 20–24px；分组间距 28–44px；章节间距 52–64px。
+
+## 表面实感 `--r`
+
+键面材质由 `:root` 上的 `--r` 驱动，范围 0–1，默认 1：
+
+- `0`（平整 Flat）：去掉内凸起与纹理，只保留渐变、刻线和紧凑投影。
+- `1`（写实 Realistic）：顶缘高光、底缘内阴影、4px 纹理、面板投影全部打开。
+- 它**只影响键面面板**（`.keypanel`）。玻璃按钮、输入框、卡片和列表不读取这个变量，避免同一页面出现两种深度逻辑。
+
+键面面板的七条规则（实现在 `css/keyed.css`）：
+
+1. 整组共用一道从上到下的渐变，格子保持透明，渐变不在格子里重新开始。
+2. 格子接缝是一暗一亮两条 1px 刻线。
+3. 图标从上到下由深灰渐变到浅灰。
+4. 标签压印：上方 1px 暗、下方 1px 亮。
+5. 4px 水平纹理铺在整组之上，不随格子重启。
+6. 顶部柔光向四角衰减。
+7. 一个旋钮（`--r`）统一调节上述深度。
+
+## 玻璃按钮
+
+- 两层结构：玻璃边框 + 模压饰面；图标放在凹陷徽章里，徽章直径约为按钮高度的 62%。
+- 四种饰面：ember（主操作）、porcelain（次操作）、graphite（中性）、cobalt（强调）。
+- 三种高度：40 / 50 / 62px；支持纯图标方形按钮。
+- 状态：悬停抬 2px 并出现跟随光斑；按下缩到 0.972 并下沉 1px；焦点为 2px 余烬色描边；禁用降到 42% 不透明度并去饱和。
+
+## 组件与状态
+
+组件按用途分六类，全部在 `components.html` 中提供可操作示例与可复制结构：
+
+- **导航**：顶部导航、面包屑、标签页、分页。当前项压进表面，其余项保持文字。
+- **内容展示**：卡片、列表、标签与徽章。平面为主，靠刻线和留白分隔。
+- **数据**：数据表、统计数值、进度条。数字等宽右对齐；进度条是凹槽里的凸起条。
+- **表单**：输入框、搜索框、下拉选择、单选与复选、分段选择、开关、步进器、滑杆。输入是浅槽，选择是键面；错误时边线转错误色并用错误文案替换提示。
+- **操作**：玻璃按钮、文字与图标按钮、键面面板。凸起只出现在这里。
+- **反馈**：提示条、空状态、加载状态。只有图标带状态色，正文保持平整。
+
+**状态规则：**
+
+- 默认 / 悬停 / 按下 / 选中 / 聚焦 / 禁用六种状态必须可区分；选中态统一使用「压进表面」的语言（导航当前项、分页当前页、分段选中、开关打开）。
+- 焦点环：2px `--focus` 描边，偏移 2–3px；键面按键用内侧 4px 偏移；鼠标点击不显示。
+- 禁用：原生 `disabled`，不透明度 40–55%，不改变布局宽度。
+- 错误：`aria-invalid="true"` + 边线转 `--rust` + 行内错误文案替换提示。
+
+## 动效
+
+| 时长 | 令牌 | 曲线 | 用途 |
+| --- | --- | --- | --- |
+| 120ms | `--dur-1` | ease-out | 悬停、按键按下、刻线高亮 |
+| 180ms | `--dur-2` | ease-out | 开关、分段选中、输入聚焦、滑杆 |
+| 280ms | `--dur-3` | `--spring` | 按钮抬起、卡片悬停、预览宽度切换 |
+
+- 回弹只出现在可按部件上；正文、列表与表格不做位移动画。
+- `prefers-reduced-motion: reduce` 下关闭所有过渡、骨架扫光与平滑滚动。
+
+## 无障碍
+
+- 所有控件都是原生 `button`、`a`、`input`、`select`、`textarea`，键盘可达。
+- 标签页用方向键与 Home / End；开关用 Space；滑杆用方向键与 Home / End；分段选择与步进器是原生按钮。
+- 开关使用 `role="switch"` + `aria-checked`；分段使用 `aria-pressed`；进度条使用 `role="progressbar"`；动态状态行使用 `aria-live="polite"`。
+- 正文与底色对比不低于 7:1，次要文字不低于 4.5:1；选中、错误、开关状态同时用颜色与形状表达。
+- 纯图标按钮必须带 `aria-label`。
+
+## 什么时候不用拟物
+
+- 正文、标题、长文档段落不压印、不加文字阴影。
+- 整张卡片、整块区域不做凸起；凸起只属于可按的部件。
+- 数据表和长列表只用刻线分隔，不逐行加投影。
+- 输入框与轨道保持浅凹，不叠加纹理或浮雕。
+- 插图、头像、装饰图形不加投影与浮雕。
+- 页面需要高信息密度（后台表格、日志、代码）时，把 `--r` 调到 0，或只保留刻线与凹槽。
+
+## 文件与引入
+
+| 文件 | 职责 |
+| --- | --- |
+| `css/tactile.css` | 设计令牌、基础元素样式、图标基础、玻璃按钮 |
+| `css/keyed.css` | 键面面板、分段、步进、开关、表面实感滑杆 |
+| `css/components.css` | 通用轻组件：卡片、列表、表格、表单、提示、滑杆等 |
+| `css/site.css` | 展示站自身的页头、页脚、首页、文档布局、模板预览（消费方不需要） |
+| `js/tactile.js` | 注入图标 sprite，驱动所有 `data-*` 交互与复制结构 |
+| `foundations.html` / `components.html` / `templates.html` | 设计规范、组件、页面模板 |
+
+消费方只需引入前三个样式文件和 `js/tactile.js`：
+
+```html
+<link rel="stylesheet" href="css/tactile.css">
+<link rel="stylesheet" href="css/keyed.css">
+<link rel="stylesheet" href="css/components.css">
+<script src="js/tactile.js" defer></script>
 ```
 
-Open `http://localhost:8080/` for the showcase.
+页面模板的响应式使用容器查询（`container-type: inline-size`），模板放在任意宽度的容器里都会按容器宽度重排，不依赖视口断点。

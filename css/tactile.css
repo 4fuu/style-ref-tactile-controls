@@ -14,14 +14,55 @@
 }
 
 :root {
-  --font-sans: "Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-sans: "Inter", "Noto Sans SC", "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
 
+  /* Ground and ink ------------------------------------------------------- */
+  --paper: #f1eee8;
+  --paper-2: #f7f5f0;
+  --surface: #fbfaf7;
+  --surface-2: #f4f1ea;
+  --ink: #1b1a18;
+  --ink-2: #4c4943;
+  --ink-3: #7a756b;
+  --ink-4: #a39d92;
+  --line: #e3ded4;
+  --line-2: #cdc7bb;
+
+  /* Accents -------------------------------------------------------------- */
   --ember: #ce451c;
   --ember-hi: #f3946c;
+  --ember-deep: #a6360f;
+  --ember-soft: #f7e2d7;
   --porcelain: #fbfbfa;
   --graphite: #3a3a39;
   --cobalt: #2f62dd;
+  --moss: #2f7a52;
+  --moss-soft: #e3efe6;
+  --amber: #96610f;
+  --amber-soft: #f6ecd8;
+  --rust: #b23a2b;
+  --rust-soft: #f6e1dc;
+
+  /* Material ------------------------------------------------------------- */
+  --groove: rgba(64, 52, 36, 0.12);
+  --groove-soft: rgba(64, 52, 36, 0.07);
+  --light-edge: rgba(255, 255, 255, 0.85);
+  --shadow-1: 0 1px 2px rgba(64, 52, 36, 0.08);
+  --shadow-2: 0 14px 34px -16px rgba(64, 52, 36, 0.28), 0 2px 6px rgba(64, 52, 36, 0.06);
+  --shadow-3: 0 30px 64px -26px rgba(64, 52, 36, 0.36), 0 4px 12px rgba(64, 52, 36, 0.08);
+
+  /* Shape ---------------------------------------------------------------- */
+  --r-slab: 6px;
+  --r-input: 10px;
+  --r-card: 16px;
+  --r-frame: 20px;
+  --r-pill: 999px;
+
+  /* Motion --------------------------------------------------------------- */
+  --dur-1: 120ms;
+  --dur-2: 180ms;
+  --dur-3: 280ms;
 
   --focus: #c9451c;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -35,6 +76,93 @@
     inset 0 0.5px 0 rgba(255, 255, 255, 0.4),
     inset 0 -0.5px 0 rgba(0, 0, 0, 0.22),
     0 0 0 0.5px rgba(0, 0, 0, 0.12);
+}
+
+/* Base -------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 92px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 520px at 50% -180px, #fbf9f5 0%, rgba(251, 249, 245, 0) 70%),
+    var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  letter-spacing: -0.005em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+svg {
+  max-width: 100%;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+::selection {
+  background: rgba(206, 69, 28, 0.18);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 [class*="tac-"],

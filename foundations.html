@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>设计规范 — Tactile UI</title>
+  <meta name="description" content="Tactile UI 的设计规范：色彩、字体、间距、圆角、五层材质、光向、表面实感、动效与使用边界。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f1eee8'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23ce451c'/%3E%3Ccircle cx='13.5' cy='13' r='3' fill='%23f3946c' opacity='.6'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tactile.css">
+  <link rel="stylesheet" href="css/keyed.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/tactile.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-head">
+    <div class="wrap site-head__inner">
+      <a class="brand" href="index.html" aria-label="Tactile UI 首页">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__name">Tactile UI</span>
+        <span class="brand__meta">轻拟物设计系统</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="foundations.html" aria-current="page">设计规范</a>
+        <a href="components.html">组件</a>
+        <a href="templates.html">页面模板</a>
+      </nav>
+      <div class="site-head__side">
+        <span class="site-head__ver">v2.0</span>
+        <a class="site-head__gh" href="https://github.com/4fuu/style-ref-tactile-controls" target="_blank" rel="noopener">GitHub <svg class="ic" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Foundations · 设计规范</p>
+        <h1>先定材质，再谈组件。</h1>
+        <p class="page-head__lede">这套系统只做三件事：把底面留平，把成组的东西放进同一块面板，把可按的部件轻轻抬起来。下面是全部规则和可以直接对照的样本。</p>
+        <div class="page-head__meta">
+          <span class="tag">色彩</span><span class="tag">字体</span><span class="tag">间距</span><span class="tag">材质</span><span class="tag">动效</span><span class="tag">边界</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap docs">
+      <aside class="docs__side">
+        <nav class="side-nav" aria-label="本页目录" data-spy>
+          <p class="side-nav__label">设计规范</p>
+          <a href="#color">色彩</a>
+          <a href="#type">字体</a>
+          <a href="#space">间距与圆角</a>
+          <a href="#material">材质层级</a>
+          <a href="#realism">表面实感</a>
+          <a href="#motion">动效</a>
+          <a href="#a11y">无障碍</a>
+        </nav>
+      </aside>
+
+      <div class="docs__main">
+        <!-- Colour -->
+        <section class="cat" id="color" data-spy-section>
+          <div class="cat__head">
+            <span class="cat__num">01</span>
+            <h2>色彩</h2>
+            <span>Colour</span>
+          </div>
+          <p class="cat__lede">底色占七成，表面占两成，墨色与余烬分剩下的。颜色只做三件事：分层、标状态、指主操作。</p>
+
+          <div class="specimen__stage">
+            <div class="swatches">
+              <div class="swatch"><div class="swatch__chip" style="--c:#f1eee8"></div><div class="swatch__meta"><strong>底面 Paper</strong><span>#f1eee8 · --paper</span></div></div>
+              <div class="swatch"><div class="swatch__chip" style="--c:#fbfaf7"></div><div class="swatch__meta"><strong>表面 Surface</strong><span>#fbfaf7 · --surface</span></div></div>
+              <div class="swatch"><div class="swatch__chip" style="--c:#1b1a18"></div><div class="swatch__meta"><strong>墨色 Ink</strong><span>#1b1a18 · --ink</span></div></div>
+              <div class="swatch"><div class="swatch__chip" style="--c:#4c4943"></div><div class="swatch__meta"><strong>次要文字 Ink 2</strong><span>#4c4943 · --ink-2</span></div></div>
+              <div class="swatch"><div class="swatch__chip" style="--c:#e3ded4"></div><div class="swatch__meta"><strong>刻线 Line</strong><span>#e3ded4 · --line</span></div></div>
+              <div class="swatch"><div class="swatch__chip" style="--c:#dfdfdc"></div><div class="swatch__meta"><strong>键面 Keyed</strong><span>#dfdfdc · 渐变中段</span></div></div>
+              <div class="swatch"><div class="swatch__chip" style="--c:#ce451c"></div><div class="swatch__meta"><strong>余烬 Ember</strong><span>#ce451c · --ember</span></div></div>
+              <div class="swatch"><div class="swatch__chip" style="--c:#2f62dd"></div><div class="swatch__meta"><strong>钴蓝 Cobalt</strong><span>#2f62dd · --cobalt</span></div></div>
+              <div class="swatch"><div class="swatch__chip" style="--c:#2f7a52"></div><div class="swatch__meta"><strong>成功 Moss</strong><span>#2f7a52 · --moss</span></div></div>
+              <div class="swatch"><div class="swatch__chip" style="--c:#96610f"></div><div class="swatch__meta"><strong>警示 Amber</strong><span>#96610f · --amber</span></div></div>
+              <div class="swatch"><div class="swatch__chip" style="--c:#b23a2b"></div><div class="swatch__meta"><strong>错误 Rust</strong><span>#b23a2b · --rust</span></div></div>
+              <div class="swatch"><div class="swatch__chip" style="--c:#35332f"></div><div class="swatch__meta"><strong>石墨 Graphite</strong><span>#35332f · 反白标签</span></div></div>
+            </div>
+          </div>
+
+          <div class="ratio" aria-hidden="true">
+            <i style="--w:64%;--c:#f1eee8"></i><i style="--w:18%;--c:#fbfaf7"></i><i style="--w:10%;--c:#4c4943"></i><i style="--w:5%;--c:#ce451c"></i><i style="--w:3%;--c:#2f62dd"></i>
+          </div>
+          <div class="ratio-legend">
+            <span><b style="--c:#f1eee8"></b>底面 64%</span>
+            <span><b style="--c:#fbfaf7"></b>表面 18%</span>
+            <span><b style="--c:#4c4943"></b>文字 10%</span>
+            <span><b style="--c:#ce451c"></b>主操作 5%</span>
+            <span><b style="--c:#2f62dd"></b>链接与信息 3%</span>
+          </div>
+
+          <div class="type-notes">
+            <div class="type-note"><strong>余烬色只给主动作</strong>玻璃按钮的 ember 饰面、选中标记和焦点环。同一个视区里只出现一次主操作。</div>
+            <div class="type-note"><strong>状态色只标状态</strong>成功、警示、错误各自只配一个浅底标签或提示条图标，不用来装饰标题或大面积铺底。</div>
+          </div>
+        </section>
+
+        <!-- Type -->
+        <section class="cat" id="type" data-spy-section>
+          <div class="cat__head">
+            <span class="cat__num">02</span>
+            <h2>字体</h2>
+            <span>Typography</span>
+          </div>
+          <p class="cat__lede">Inter 负责拉丁字母与数字，中文回落到系统黑体（Noto Sans SC、PingFang SC、微软雅黑）。正文 16px、行高 1.65；标题用 600 字重并收紧字距；数字一律等宽。</p>
+
+          <div class="specimen__stage">
+            <div class="type-scale">
+              <div class="type-row"><span class="type-row__spec">Display · 40 / 1.1<br>600 · -0.038em</span><span class="type-row__sample type-row__sample--display">轻拟物，也要有规矩</span></div>
+              <div class="type-row"><span class="type-row__spec">H1 · 31 / 1.16<br>600 · -0.032em</span><span class="type-row__sample type-row__sample--h1">五层材质，各有用途</span></div>
+              <div class="type-row"><span class="type-row__spec">H2 · 23 / 1.2<br>600 · -0.02em</span><span class="type-row__sample type-row__sample--h2">成组区域只打一次光</span></div>
+              <div class="type-row"><span class="type-row__spec">H3 · 18 / 1.3<br>600 · -0.015em</span><span class="type-row__sample type-row__sample--h3">刻线是一暗一亮两条 1px</span></div>
+              <div class="type-row"><span class="type-row__spec">Body · 16 / 1.65<br>400 · -0.005em</span><span class="type-row__sample type-row__sample--body">正文保持平整。层次来自留白、字阶和图像，不靠压印和阴影。</span></div>
+              <div class="type-row"><span class="type-row__spec">Small · 13.5 / 1.55<br>400</span><span class="type-row__sample type-row__sample--small">辅助说明、列表元信息与表单提示使用小号字。</span></div>
+              <div class="type-row"><span class="type-row__spec">Micro · 11.5 / 1.3<br>600 · 0.09em</span><span class="type-row__sample type-row__sample--micro">Surface realism · 表面实感</span></div>
+            </div>
+          </div>
+
+          <div class="type-notes">
+            <div class="type-note"><strong>数字用等宽</strong>价格、进度、时间、统计值都加 <code>font-variant-numeric: tabular-nums</code>，变化时不抖动；令牌名和数值用等宽字体。</div>
+            <div class="type-note"><strong>中文排版</strong>中西文之间留一个空格；正文单行不超过 66 个字符；不使用伪粗体和斜体中文。</div>
+          </div>
+        </section>
+
+        <!-- Space and radius -->
+        <section class="cat" id="space" data-spy-section>
+          <div class="cat__head">
+            <span class="cat__num">03</span>
+            <h2>间距与圆角</h2>
+            <span>Space &amp; radius</span>
+          </div>
+          <p class="cat__lede">间距以 4px 为基准，常用 8 / 12 / 16 / 24 / 32 / 48。圆角按用途区分：键面最小，卡片和预览框更大，按钮是完整胶囊。</p>
+
+          <div class="specimen__stage">
+            <div class="space-list">
+              <div class="space-row"><span>--space-1</span><span class="space-row__bar" style="--w:12px"></span><span>4px</span></div>
+              <div class="space-row"><span>--space-2</span><span class="space-row__bar" style="--w:24px"></span><span>8px</span></div>
+              <div class="space-row"><span>--space-3</span><span class="space-row__bar" style="--w:36px"></span><span>12px</span></div>
+              <div class="space-row"><span>--space-4</span><span class="space-row__bar" style="--w:48px"></span><span>16px</span></div>
+              <div class="space-row"><span>--space-6</span><span class="space-row__bar" style="--w:72px"></span><span>24px</span></div>
+              <div class="space-row"><span>--space-8</span><span class="space-row__bar" style="--w:96px"></span><span>32px</span></div>
+              <div class="space-row"><span>--space-12</span><span class="space-row__bar" style="--w:144px"></span><span>48px</span></div>
+              <div class="space-row"><span>--space-16</span><span class="space-row__bar" style="--w:192px"></span><span>64px</span></div>
+            </div>
+          </div>
+
+          <div class="radius-row">
+            <div class="radius-item"><i style="--rr:5px"></i><span>5px · 键面</span></div>
+            <div class="radius-item"><i style="--rr:10px"></i><span>10px · 输入</span></div>
+            <div class="radius-item"><i style="--rr:14px"></i><span>14px · 列表</span></div>
+            <div class="radius-item"><i style="--rr:16px"></i><span>16px · 卡片</span></div>
+            <div class="radius-item"><i style="--rr:20px"></i><span>20px · 预览框</span></div>
+            <div class="radius-item"><i style="--rr:999px"></i><span>999px · 按钮</span></div>
+          </div>
+        </section>
+
+        <!-- Material -->
+        <section class="cat" id="material" data-spy-section>
+          <div class="cat__head">
+            <span class="cat__num">04</span>
+            <h2>材质层级</h2>
+            <span>Material layers</span>
+          </div>
+          <p class="cat__lede">五种高度对应五种用途。层与层之间只靠光来区分：顶面一条亮线，底面一条暗线，投影落在下方。阴影是结果，不是装饰。</p>
+
+          <div class="specimen__stage">
+            <div class="material-grid">
+              <div class="mat">
+                <div class="mat__stage"><span class="vis--ground" aria-hidden="true"></span></div>
+                <div class="mat__body"><strong>L0 底面</strong><span>平铺纸色，无投影、无纹理。页面、正文与留白都在这一层。</span></div>
+              </div>
+              <div class="mat">
+                <div class="mat__stage"><span class="vis--panel" aria-hidden="true"><i></i><i></i><i></i></span></div>
+                <div class="mat__body"><strong>L1 面板</strong><span>整组共用一次顶部柔光；行与行之间只刻一暗一亮两条细线。</span></div>
+              </div>
+              <div class="mat">
+                <div class="mat__stage"><span class="vis--recess" aria-hidden="true"></span></div>
+                <div class="mat__body"><strong>L2 凹槽</strong><span>输入框、滑轨、搜索槽。内阴影浅而短，不加纹理。</span></div>
+              </div>
+              <div class="mat">
+                <div class="mat__stage"><span class="vis--raise" aria-hidden="true">保存更改</span></div>
+                <div class="mat__body"><strong>L3 凸起</strong><span>只属于可按的部件：玻璃按钮与键面按键。按下即收影。</span></div>
+              </div>
+              <div class="mat">
+                <div class="mat__stage"><span class="vis--float" aria-hidden="true"></span></div>
+                <div class="mat__body"><strong>L4 浮层</strong><span>菜单、气泡与提示卡片。阴影更大更软，离开底面。</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="material-notes">
+            <div class="light-card">
+              <h3>光向：只有一盏顶光</h3>
+              <p>所有高光都在上缘，所有暗线都在下缘或右缘。同一组面板里的键面共用同一道渐变与纹理，不在每个格子里重新开始。</p>
+              <svg class="light-svg" viewBox="0 0 420 150" role="img" aria-label="光从上方照到表面：顶部一条亮线，底部一条暗线，投影落在下方">
+                <defs>
+                  <linearGradient id="lightBeam" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#ce451c" stop-opacity=".26"/>
+                    <stop offset="1" stop-color="#ce451c" stop-opacity="0"/>
+                  </linearGradient>
+                  <linearGradient id="slabFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#fefdfb"/>
+                    <stop offset="1" stop-color="#f6f3ed"/>
+                  </linearGradient>
+                </defs>
+                <path d="M210 8 150 52h120z" fill="url(#lightBeam)"/>
+                <path d="M210 8v32M202 33l8 8 8-8" fill="none" stroke="#ce451c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <ellipse cx="210" cy="134" rx="96" ry="8" fill="#3a3225" opacity=".1"/>
+                <rect x="104" y="66" width="212" height="56" rx="12" fill="url(#slabFill)" stroke="#e0dbd1"/>
+                <rect x="108" y="68" width="204" height="2" rx="1" fill="#ffffff"/>
+                <rect x="108" y="118" width="204" height="2" rx="1" fill="#d8d2c6"/>
+                <rect x="140" y="84" width="86" height="8" rx="4" fill="#e7e2d8"/>
+                <rect x="140" y="98" width="52" height="8" rx="4" fill="#ece7de"/>
+                <circle cx="278" cy="94" r="12" fill="#ce451c"/>
+                <circle cx="274" cy="90" r="4" fill="#f3946c" opacity=".7"/>
+              </svg>
+            </div>
+            <div class="rules-list rules-list--no">
+              <h3>什么时候不用拟物</h3>
+              <ul>
+                <li>正文、标题与长文档段落不压印、不加文字阴影。</li>
+                <li>整张卡片、整块区域不做凸起；凸起只属于可按的部件。</li>
+                <li>数据表和长列表只用刻线分隔，不逐行加投影。</li>
+                <li>输入框与轨道保持浅凹，不叠加纹理或浮雕。</li>
+                <li>插图、头像与装饰图形不加投影和浮雕效果。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Realism -->
+        <section class="cat" id="realism" data-spy-section>
+          <div class="cat__head">
+            <span class="cat__num">05</span>
+            <h2>表面实感</h2>
+            <span>Surface realism</span>
+          </div>
+          <p class="cat__lede">键面材质有一个全局旋钮 <code>--r</code>：0 是平整，1 是写实。它只影响键面面板的凸起、纹理与投影，不影响页面上的其他部件。</p>
+
+          <div class="specimen__stage">
+            <div class="realism-grid">
+              <div class="realism-stage">
+                <div class="keypanel keypanel--segmented" data-cols="3" role="group" aria-label="键面材质预览">
+                  <button type="button" class="tcell tkey is-selected" aria-pressed="true"><span class="tkey__label">复制</span></button>
+                  <button type="button" class="tcell tkey" aria-pressed="false"><span class="tkey__label">粘贴</span></button>
+                  <button type="button" class="tcell tkey" aria-pressed="false"><span class="tkey__label">删除</span></button>
+                </div>
+                <div class="fader">
+                  <div class="fader__labels"><span>平整 Flat</span><span data-realism-state>写实 Realistic</span></div>
+                  <input class="fader__input" type="range" min="0" max="100" step="1" value="100" data-realism aria-label="表面实感，从平整到写实">
+                </div>
+              </div>
+              <div class="realism-copy">
+                <h3>一个旋钮，控制全部键面</h3>
+                <p>拖动滑杆时，<code>--r</code> 从 0 走到 1：顶缘高光、底缘内阴影、4px 纹理和面板投影一起收放。调到 0，键面只剩干净的渐变和刻线，适合更轻的界面。</p>
+                <p>玻璃按钮、输入框、卡片与列表不读取这个变量。它们的高度关系是固定的，避免同一页面出现两种深度逻辑。</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Motion -->
+        <section class="cat" id="motion" data-spy-section>
+          <div class="cat__head">
+            <span class="cat__num">06</span>
+            <h2>动效</h2>
+            <span>Motion</span>
+          </div>
+          <p class="cat__lede">动效只用来解释因果：按下、松开、选中、展开。时长只有三档，曲线只有两条。</p>
+
+          <div class="motion-grid">
+            <div class="motion-card">
+              <strong>120ms · 微反馈</strong>
+              <span>--dur-1 · ease-out</span>
+              <p>悬停、按键按下、刻线高亮。快到几乎感觉不到，但让手知道已经生效。</p>
+            </div>
+            <div class="motion-card">
+              <strong>180ms · 状态切换</strong>
+              <span>--dur-2 · ease-out</span>
+              <p>开关拨动、分段选中、输入聚焦、滑杆拖动。状态变化要能看清起点和终点。</p>
+            </div>
+            <div class="motion-card">
+              <strong>280ms · 位移与回弹</strong>
+              <span>--dur-3 · --spring</span>
+              <p>玻璃按钮抬起、卡片悬停、预览宽度切换。回弹只出现在可按部件上。</p>
+            </div>
+          </div>
+          <div class="motion-demo">
+            <button type="button" class="tac-btn tac-btn--ember">
+              <span class="tac-btn__label">按一下试试</span>
+              <span class="tac-btn__badge"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>
+            </button>
+            <span>按下时下沉 1px、收窄投影；松开后回到原位。系统开启「减少动态效果」时，所有过渡关闭。</span>
+          </div>
+        </section>
+
+        <!-- Accessibility -->
+        <section class="cat" id="a11y" data-spy-section>
+          <div class="cat__head">
+            <span class="cat__num">07</span>
+            <h2>无障碍</h2>
+            <span>Accessibility</span>
+          </div>
+          <p class="cat__lede">质感不能以可用性为代价。所有控件都是原生元素，键盘能到达，焦点看得见，状态能被读屏读出。</p>
+
+          <div class="a11y-grid">
+            <div class="a11y-card">
+              <h3>焦点环</h3>
+              <p>2px 余烬色描边，偏移 2–3px。鼠标点击不出现，只有键盘 Tab 才显示。</p>
+              <button type="button" class="tac-btn tac-btn--porcelain is-focus">
+                <span class="tac-btn__label">焦点状态示例</span>
+                <span class="tac-btn__badge"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+              </button>
+            </div>
+            <div class="a11y-card">
+              <h3>键盘</h3>
+              <p>按钮与键面用 Enter / Space；标签页用方向键；开关用 Space；滑杆用方向键与 Home / End。</p>
+              <p><kbd>Tab</kbd> <kbd>Enter</kbd> <kbd>Space</kbd> <kbd>←</kbd> <kbd>→</kbd> <kbd>Home</kbd> <kbd>End</kbd></p>
+            </div>
+            <div class="a11y-card">
+              <h3>对比与动态</h3>
+              <p>正文与底色对比不低于 7:1，次要文字不低于 4.5:1。选中、错误与开关状态同时用颜色和形状表达。</p>
+              <p>在 <code>prefers-reduced-motion</code> 下关闭过渡与骨架动画，信息不依赖动画传达。</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap site-foot__inner">
+      <div class="site-foot__top">
+        <div class="site-foot__brand">
+          <a class="brand" href="index.html" aria-label="Tactile UI 首页">
+            <span class="brand__mark" aria-hidden="true"></span>
+            <span class="brand__name">Tactile UI</span>
+          </a>
+          <p>一套克制的轻拟物 Web 设计系统。底面平整，光从上方来，只有可按的部件才凸起。</p>
+        </div>
+        <div class="site-foot__cols">
+          <div class="site-foot__col">
+            <p class="micro">设计规范</p>
+            <a href="foundations.html#color">色彩</a>
+            <a href="foundations.html#type">字体</a>
+            <a href="foundations.html#space">间距与圆角</a>
+            <a href="foundations.html#material">材质层级</a>
+            <a href="foundations.html#motion">动效</a>
+          </div>
+          <div class="site-foot__col">
+            <p class="micro">组件</p>
+            <a href="components.html#cat-nav">导航</a>
+            <a href="components.html#cat-form">表单</a>
+            <a href="components.html#cat-action">操作</a>
+            <a href="components.html#cat-feedback">反馈</a>
+          </div>
+          <div class="site-foot__col">
+            <p class="micro">页面模板</p>
+            <a href="templates.html#tpl-detail">内容详情页</a>
+            <a href="templates.html#tpl-list">列表与筛选页</a>
+            <a href="templates.html#tpl-settings">设置表单页</a>
+          </div>
+        </div>
+      </div>
+      <div class="site-foot__bottom">
+        <span>© 2026 Tactile UI · MITNC-1.0</span>
+        <span>原生 CSS 与 JS，无构建步骤</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

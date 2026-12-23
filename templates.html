@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>页面模板 — Tactile UI</title>
+  <meta name="description" content="Tactile UI 页面模板：内容详情页、列表与筛选页、设置表单页，用真实组件拼成，支持桌面、平板与手机宽度预览。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f1eee8'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23ce451c'/%3E%3Ccircle cx='13.5' cy='13' r='3' fill='%23f3946c' opacity='.6'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tactile.css">
+  <link rel="stylesheet" href="css/keyed.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/tactile.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-head">
+    <div class="wrap site-head__inner">
+      <a class="brand" href="index.html" aria-label="Tactile UI 首页">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__name">Tactile UI</span>
+        <span class="brand__meta">轻拟物设计系统</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="foundations.html">设计规范</a>
+        <a href="components.html">组件</a>
+        <a href="templates.html" aria-current="page">页面模板</a>
+      </nav>
+      <div class="site-head__side">
+        <span class="site-head__ver">v2.0</span>
+        <a class="site-head__gh" href="https://github.com/4fuu/style-ref-tactile-controls" target="_blank" rel="noopener">GitHub <svg class="ic" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Templates · 页面模板</p>
+        <h1>把组件拼成完整页面。</h1>
+        <p class="page-head__lede">三个代表性布局：内容详情页、列表与筛选页、设置表单页。它们用上面的规范与组件搭成，每个都能切换桌面、平板和手机宽度；筛选与表单是真实可操作的演示，不会提交任何数据。</p>
+        <div class="page-head__meta">
+          <span class="tag">内容详情页</span><span class="tag">列表与筛选页</span><span class="tag">设置表单页</span><span class="tag">容器查询响应式</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap docs">
+      <aside class="docs__side">
+        <nav class="side-nav" aria-label="本页目录" data-spy>
+          <p class="side-nav__label">页面模板</p>
+          <a href="#tpl-detail">内容详情页</a>
+          <a href="#tpl-list">列表与筛选页</a>
+          <a href="#tpl-settings">设置表单页</a>
+          <p class="side-nav__label">相关</p>
+          <a href="foundations.html#material">材质层级</a>
+          <a href="components.html#cat-form">表单组件</a>
+        </nav>
+      </aside>
+
+      <div class="docs__main">
+        <!-- Template 01 -->
+        <section class="tpl-section" id="tpl-detail" data-spy-section>
+          <div class="tpl-section__head">
+            <div>
+              <p class="micro">Template 01</p>
+              <h2>内容详情页</h2>
+              <p>面包屑、标题区、插图、正文与侧栏规格，下面接相关条目。正文保持平整，侧栏把规格收进一块共享底面的列表，操作只有两枚玻璃按钮。</p>
+            </div>
+          </div>
+          <div class="preview" data-preview>
+            <div class="preview__bar">
+              <span class="preview__name">内容详情 · Article detail</span>
+              <div class="width-switch" role="group" aria-label="预览宽度" data-width-switch>
+                <button type="button" data-width="desktop" aria-pressed="true">桌面</button>
+                <button type="button" data-width="tablet" aria-pressed="false">平板</button>
+                <button type="button" data-width="phone" aria-pressed="false">手机</button>
+              </div>
+            </div>
+            <div class="preview__stage">
+              <div class="preview__canvas" data-width="desktop">
+                <div class="tpl tpl--detail">
+                  <nav class="crumbs" aria-label="面包屑">
+                    <a href="#tpl-detail">规范</a>
+                    <svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+                    <a href="#tpl-detail">材质</a>
+                    <svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+                    <span aria-current="page">凹槽与刻线</span>
+                  </nav>
+
+                  <header class="tpl-detail__head">
+                    <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>组件规范 · 表面</p>
+                    <h2>凹槽与刻线：如何让界面安静地分层</h2>
+                    <div class="tpl-detail__meta">
+                      <span><span class="tpl-detail__avatar" aria-hidden="true"></span>林可</span>
+                      <span><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>2026-12-18</span>
+                      <span><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>阅读 6 分钟</span>
+                    </div>
+                  </header>
+
+                  <figure class="tpl-detail__figure">
+                    <svg viewBox="0 0 800 300" role="img" aria-label="分层表面示意：一块面板上有浅凹的槽和一枚凸起的余烬色按钮">
+                      <defs>
+                        <linearGradient id="tdPanel" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0" stop-color="#fefdfb"/><stop offset="1" stop-color="#f6f3ed"/>
+                        </linearGradient>
+                        <linearGradient id="tdEmber" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0" stop-color="#e66d41"/><stop offset="1" stop-color="#c03f17"/>
+                        </linearGradient>
+                      </defs>
+                      <rect width="800" height="300" fill="#f1eee8"/>
+                      <rect x="48" y="44" width="430" height="212" rx="18" fill="#e9e5dd"/>
+                      <rect x="48" y="40" width="430" height="212" rx="18" fill="url(#tdPanel)" stroke="#ded8cc"/>
+                      <rect x="64" y="44" width="398" height="2" rx="1" fill="#ffffff"/>
+                      <rect x="48" y="118" width="430" height="1" fill="#e2ddd3"/>
+                      <rect x="48" y="119" width="430" height="1" fill="#ffffff"/>
+                      <rect x="48" y="184" width="430" height="1" fill="#e2ddd3"/>
+                      <rect x="48" y="185" width="430" height="1" fill="#ffffff"/>
+                      <rect x="86" y="70" width="264" height="34" rx="10" fill="#e8e3d9" stroke="#d9d3c7"/>
+                      <rect x="86" y="71" width="264" height="2" rx="1" fill="#d5cfc3" opacity=".7"/>
+                      <circle cx="108" cy="87" r="6" fill="none" stroke="#8a857b" stroke-width="2"/>
+                      <path d="M112.5 91.5 118 97" stroke="#8a857b" stroke-width="2" stroke-linecap="round"/>
+                      <rect x="130" y="83" width="120" height="8" rx="4" fill="#d3ccbf"/>
+                      <rect x="86" y="140" width="184" height="44" rx="22" fill="#8f8b83" opacity=".28"/>
+                      <rect x="86" y="136" width="184" height="44" rx="22" fill="url(#tdEmber)"/>
+                      <rect x="92" y="139" width="172" height="2" rx="1" fill="#ffe4d4" opacity=".55"/>
+                      <rect x="110" y="152" width="76" height="10" rx="5" fill="#fff8f4" opacity=".92"/>
+                      <circle cx="240" cy="158" r="14" fill="#3a2620"/>
+                      <circle cx="240" cy="158" r="14" fill="none" stroke="#7a4630" stroke-width="2"/>
+                      <path d="M240 164v-12M234.5 157.5 240 152l5.5 5.5" fill="none" stroke="#fff7f2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                      <rect x="86" y="204" width="150" height="8" rx="4" fill="#e2dcd0"/>
+                      <rect x="86" y="220" width="96" height="8" rx="4" fill="#e8e2d7"/>
+                      <ellipse cx="648" cy="242" rx="104" ry="14" fill="#3a3225" opacity=".14"/>
+                      <rect x="536" y="78" width="224" height="152" rx="16" fill="url(#tdPanel)" stroke="#ded8cc"/>
+                      <rect x="552" y="82" width="192" height="2" rx="1" fill="#ffffff"/>
+                      <rect x="562" y="106" width="96" height="10" rx="5" fill="#4c4943" opacity=".8"/>
+                      <rect x="562" y="128" width="150" height="8" rx="4" fill="#e2dcd0"/>
+                      <rect x="562" y="144" width="118" height="8" rx="4" fill="#e8e2d7"/>
+                      <rect x="562" y="180" width="76" height="28" rx="14" fill="#e9e4da" stroke="#dcd6ca"/>
+                      <circle cx="710" cy="194" r="22" fill="#ce451c"/>
+                      <circle cx="703" cy="186" r="7" fill="#f3946c" opacity=".65"/>
+                    </svg>
+                  </figure>
+
+                  <div class="tpl-detail__grid">
+                    <div class="tpl-prose">
+                      <p>界面里的深度不是越多越好。这套系统只用五种高度，每一种都对应明确的用途：底面、面板、凹槽、凸起与浮层。高度用错，界面就会显得吵。</p>
+                      <h3>一、底面与面板</h3>
+                      <p>页面底面保持平整，靠留白、字阶和图像建立层次。成组的内容放进一块面板，整组共用一次顶部柔光；行与行之间只刻一暗一亮两条 1px 细线，不逐行加阴影。</p>
+                      <blockquote class="quote">阴影是结果，不是装饰。<cite>材质规则 · 第 4 条</cite></blockquote>
+                      <h3>二、凹槽与刻线</h3>
+                      <p>输入框、滑轨和搜索槽是浅浅开在表面里的凹槽：一条短而软的内阴影，一条 1px 边线。聚焦时边线转成余烬色，其余部分保持安静。</p>
+                      <p>只有可按、可点的部件才凸起。凸起意味着「这里可以按」，所以它不能出现在正文、整张卡片或装饰图形上。</p>
+                    </div>
+
+                    <aside class="tpl-detail__side">
+                      <h3>规格</h3>
+                      <dl class="specs">
+                        <div class="specs__row"><dt>材质层级</dt><dd>L0 – L4</dd></div>
+                        <div class="specs__row"><dt>光向</dt><dd>单一顶光</dd></div>
+                        <div class="specs__row"><dt>刻线</dt><dd>1px 暗 + 1px 亮</dd></div>
+                        <div class="specs__row"><dt>凹槽深度</dt><dd>2–6px 内阴影</dd></div>
+                        <div class="specs__row"><dt>实感旋钮</dt><dd>--r · 0 – 1</dd></div>
+                      </dl>
+                      <div class="tpl-detail__actions">
+                        <button type="button" class="tac-btn tac-btn--ember"><span class="tac-btn__label">下载规范</span><span class="tac-btn__badge"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg></span></button>
+                        <button type="button" class="tac-btn tac-btn--porcelain"><span class="tac-btn__label">分享</span></button>
+                      </div>
+                      <p class="tpl-demo-note">演示模板 · 按钮仅作样式展示</p>
+                    </aside>
+                  </div>
+
+                  <div class="tpl-detail__related">
+                    <h3>相关条目</h3>
+                    <ul class="list">
+                      <li class="list__row">
+                        <span class="list__icon" aria-hidden="true"><svg class="ic"><use href="#i-layers"/></svg></span>
+                        <span class="list__main"><span class="list__title">五层材质</span><span class="list__meta">规范 · 4 分钟</span></span>
+                        <span class="list__side"><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>
+                      </li>
+                      <li class="list__row">
+                        <span class="list__icon" aria-hidden="true"><svg class="ic"><use href="#i-sliders"/></svg></span>
+                        <span class="list__main"><span class="list__title">表面实感旋钮</span><span class="list__meta">规范 · 3 分钟</span></span>
+                        <span class="list__side"><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Template 02 -->
+        <section class="tpl-section" id="tpl-list" data-spy-section>
+          <div class="tpl-section__head">
+            <div>
+              <p class="micro">Template 02</p>
+              <h2>列表与筛选页</h2>
+              <p>搜索槽是浅凹的，分类筛选是压进键面的分段选择，结果行共用一块底面和刻线分隔。输入关键词或切换分类，列表、计数与空状态会同步更新。</p>
+            </div>
+          </div>
+          <div class="preview" data-preview>
+            <div class="preview__bar">
+              <span class="preview__name">列表与筛选 · Search &amp; filter</span>
+              <div class="width-switch" role="group" aria-label="预览宽度" data-width-switch>
+                <button type="button" data-width="desktop" aria-pressed="true">桌面</button>
+                <button type="button" data-width="tablet" aria-pressed="false">平板</button>
+                <button type="button" data-width="phone" aria-pressed="false">手机</button>
+              </div>
+            </div>
+            <div class="preview__stage">
+              <div class="preview__canvas" data-width="desktop">
+                <div class="tpl tpl--search" data-search-demo>
+                  <header class="tpl-search__head">
+                    <h2>组件索引</h2>
+                    <span class="tpl-search__count" data-search-count aria-live="polite">7 个结果</span>
+                  </header>
+
+                  <div class="tpl-search__bar">
+                    <label class="search">
+                      <span class="search__slot">
+                        <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+                        <input class="field-input" type="search" placeholder="搜索名称、分类或说明…" aria-label="搜索组件索引" data-search-input>
+                      </span>
+                    </label>
+                    <div class="keypanel keypanel--segmented" data-cols="4" data-segmented data-search-kind role="group" aria-label="按分类筛选">
+                      <button type="button" class="tcell tkey is-selected" data-value="全部" aria-pressed="true"><span class="tkey__label">全部</span></button>
+                      <button type="button" class="tcell tkey" data-value="基础" aria-pressed="false"><span class="tkey__label">基础</span></button>
+                      <button type="button" class="tcell tkey" data-value="表单" aria-pressed="false"><span class="tkey__label">表单</span></button>
+                      <button type="button" class="tcell tkey" data-value="反馈" aria-pressed="false"><span class="tkey__label">反馈</span></button>
+                    </div>
+                  </div>
+
+                  <ul class="list tpl-search__list">
+                    <li class="list__row" data-result data-kind="基础" data-search="色彩 表面 paper surface ink ember">
+                      <span class="list__icon" aria-hidden="true"><svg class="ic"><use href="#i-layers"/></svg></span>
+                      <span class="list__main"><span class="list__title">色彩与表面</span><span class="list__meta">纸色底面、表面与余烬色的用量比例</span></span>
+                      <span class="list__side"><span class="tag">基础</span><span>5 条</span></span>
+                    </li>
+                    <li class="list__row" data-result data-kind="基础" data-search="排版 字体 type scale inter">
+                      <span class="list__icon" aria-hidden="true"><svg class="ic"><use href="#i-layout"/></svg></span>
+                      <span class="list__main"><span class="list__title">排版尺度</span><span class="list__meta">Display 到 Micro 的七级字阶与等宽数字</span></span>
+                      <span class="list__side"><span class="tag">基础</span><span>7 级</span></span>
+                    </li>
+                    <li class="list__row" data-result data-kind="表单" data-search="输入框 input field 浅凹 聚焦 错误">
+                      <span class="list__icon" aria-hidden="true"><svg class="ic"><use href="#i-sliders"/></svg></span>
+                      <span class="list__main"><span class="list__title">输入框</span><span class="list__meta">浅凹的输入槽与聚焦、错误、禁用状态</span></span>
+                      <span class="list__side"><span class="tag">表单</span><span>3 态</span></span>
+                    </li>
+                    <li class="list__row" data-result data-kind="表单" data-search="分段选择 segmented 键面 互斥">
+                      <span class="list__icon" aria-hidden="true"><svg class="ic"><use href="#i-grid"/></svg></span>
+                      <span class="list__main"><span class="list__title">分段选择</span><span class="list__meta">共享一块键面的互斥选择</span></span>
+                      <span class="list__side"><span class="tag">表单</span><span>3 项</span></span>
+                    </li>
+                    <li class="list__row" data-result data-kind="表单" data-search="开关 toggle 摇杆 rocker 瓷质">
+                      <span class="list__icon" aria-hidden="true"><svg class="ic"><use href="#i-sliders"/></svg></span>
+                      <span class="list__main"><span class="list__title">开关</span><span class="list__meta">压印读数与坐在浅槽里的瓷质摇杆</span></span>
+                      <span class="list__side"><span class="tag">表单</span><span>2 态</span></span>
+                    </li>
+                    <li class="list__row" data-result data-kind="反馈" data-search="提示条 note 信息 成功 警示 错误">
+                      <span class="list__icon" aria-hidden="true"><svg class="ic"><use href="#i-info"/></svg></span>
+                      <span class="list__main"><span class="list__title">提示条</span><span class="list__meta">信息、成功、警示、错误四种语气</span></span>
+                      <span class="list__side"><span class="tag">反馈</span><span>4 态</span></span>
+                    </li>
+                    <li class="list__row" data-result data-kind="反馈" data-search="空状态 empty 无结果 下一步">
+                      <span class="list__icon" aria-hidden="true"><svg class="ic"><use href="#i-inbox"/></svg></span>
+                      <span class="list__main"><span class="list__title">空状态</span><span class="list__meta">没有结果时的说明与下一步</span></span>
+                      <span class="list__side"><span class="tag">反馈</span><span>1 例</span></span>
+                    </li>
+                  </ul>
+
+                  <div class="empty" data-search-empty hidden>
+                    <span class="empty__well" aria-hidden="true"><svg class="ic"><use href="#i-inbox"/></svg></span>
+                    <h4>没有匹配的组件</h4>
+                    <p>换一个关键词，或回到「全部」分类再看看。</p>
+                    <button type="button" class="tac-btn tac-btn--porcelain tac-btn--sm" data-search-clear><span class="tac-btn__label">清除筛选</span></button>
+                  </div>
+
+                  <footer class="tpl-search__foot">
+                    <span class="tpl-search__hint">演示数据 · 输入关键词或切换分类即可筛选</span>
+                    <nav class="pager" aria-label="分页示例">
+                      <button type="button" class="pager__btn" disabled aria-label="上一页"><svg class="ic" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+                      <button type="button" class="pager__btn" aria-current="page">1</button>
+                      <button type="button" class="pager__btn">2</button>
+                      <button type="button" class="pager__btn" aria-label="下一页"><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+                    </nav>
+                  </footer>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Template 03 -->
+        <section class="tpl-section" id="tpl-settings" data-spy-section>
+          <div class="tpl-section__head">
+            <div>
+              <p class="micro">Template 03</p>
+              <h2>设置表单页</h2>
+              <p>浅凹的输入框、键面的开关与分段选择、浅槽滑杆，底部是一条带刻线的操作栏。清空显示名称或填错邮箱再提交，可以看到行内错误；填写正确则显示确认提示。</p>
+            </div>
+          </div>
+          <div class="preview" data-preview>
+            <div class="preview__bar">
+              <span class="preview__name">设置表单 · Settings form</span>
+              <div class="width-switch" role="group" aria-label="预览宽度" data-width-switch>
+                <button type="button" data-width="desktop" aria-pressed="true">桌面</button>
+                <button type="button" data-width="tablet" aria-pressed="false">平板</button>
+                <button type="button" data-width="phone" aria-pressed="false">手机</button>
+              </div>
+            </div>
+            <div class="preview__stage">
+              <div class="preview__canvas" data-width="desktop">
+                <form class="tpl tpl--settings" data-settings-demo novalidate>
+                  <header class="tpl-set__head">
+                    <h2>工作区设置</h2>
+                    <p>修改显示名称、通知偏好与界面密度。这是演示表单，不会提交或保存任何数据。</p>
+                  </header>
+
+                  <section class="tpl-set__group">
+                    <h3>个人资料</h3>
+                    <div class="tpl-set__fields">
+                      <label class="field">
+                        <span class="field__label">显示名称 <span>必填</span></span>
+                        <input class="field-input" type="text" value="林可" autocomplete="name" data-set-name>
+                        <span class="field__error">请填写显示名称。</span>
+                      </label>
+                      <label class="field">
+                        <span class="field__label">邮箱 <span>必填</span></span>
+                        <input class="field-input" type="email" value="lin@example.com" autocomplete="email" data-set-email>
+                        <span class="field__error">请填写有效邮箱。</span>
+                      </label>
+                      <label class="field field--wide">
+                        <span class="field__label">个人简介 <span>可选</span></span>
+                        <textarea class="field-textarea" placeholder="一句话介绍你负责的项目…">负责设计系统与组件库的维护。</textarea>
+                      </label>
+                    </div>
+                  </section>
+
+                  <section class="tpl-set__group">
+                    <h3>界面偏好</h3>
+                    <div class="tpl-set__prefs">
+                      <div class="keypanel keypanel--toggle" data-cols="2" data-toggle data-on="开" data-off="关">
+                        <div class="tcell tkey--readout">
+                          <span class="tkey__label">减少动效</span>
+                          <span class="tkey__meta"><span class="tkey__led" aria-hidden="true"></span><span data-toggle-state>关</span></span>
+                        </div>
+                        <button type="button" class="tcell tkey tkey--switch" role="switch" aria-checked="false" aria-label="减少动效">
+                          <span class="rocker" aria-hidden="true"><span class="rocker__knob"><span class="rocker__grip"></span></span></span>
+                        </button>
+                      </div>
+                      <div class="keypanel keypanel--segmented" data-cols="3" data-segmented role="group" aria-label="界面密度">
+                        <button type="button" class="tcell tkey" data-value="舒展" aria-pressed="false"><span class="tkey__label">舒展</span></button>
+                        <button type="button" class="tcell tkey is-selected" data-value="标准" aria-pressed="true"><span class="tkey__label">标准</span></button>
+                        <button type="button" class="tcell tkey" data-value="紧凑" aria-pressed="false"><span class="tkey__label">紧凑</span></button>
+                      </div>
+                      <div class="tpl-set__slider" data-slider-scope>
+                        <div class="slider">
+                          <div class="slider__head"><span>界面缩放</span><span class="slider__value" data-slider-value>100%</span></div>
+                          <input class="slider__input" type="range" min="80" max="120" value="100" data-slider data-suffix="%" aria-label="界面缩放">
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+
+                  <div class="note note--success" data-set-success hidden>
+                    <span class="note__icon" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span>
+                    <div class="note__body"><strong>设置已保存</strong>这是演示表单，没有向任何服务器提交数据。</div>
+                  </div>
+                  <div class="note note--danger" data-set-error hidden>
+                    <span class="note__icon" aria-hidden="true"><svg class="ic"><use href="#i-x"/></svg></span>
+                    <div class="note__body"><strong>还差一点</strong><span data-set-error-text>请填写显示名称和有效邮箱。</span></div>
+                  </div>
+
+                  <footer class="tpl-set__foot">
+                    <span class="tpl-search__hint">演示表单 · 不会提交或保存任何数据</span>
+                    <div class="tpl-set__actions">
+                      <button type="reset" class="tac-btn tac-btn--porcelain"><span class="tac-btn__label">重置</span></button>
+                      <button type="submit" class="tac-btn tac-btn--ember"><span class="tac-btn__label" data-set-label>保存更改</span><span class="tac-btn__badge"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span></button>
+                    </div>
+                  </footer>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap site-foot__inner">
+      <div class="site-foot__top">
+        <div class="site-foot__brand">
+          <a class="brand" href="index.html" aria-label="Tactile UI 首页">
+            <span class="brand__mark" aria-hidden="true"></span>
+            <span class="brand__name">Tactile UI</span>
+          </a>
+          <p>一套克制的轻拟物 Web 设计系统。底面平整，光从上方来，只有可按的部件才凸起。</p>
+        </div>
+        <div class="site-foot__cols">
+          <div class="site-foot__col">
+            <p class="micro">设计规范</p>
+            <a href="foundations.html#color">色彩</a>
+            <a href="foundations.html#type">字体</a>
+            <a href="foundations.html#space">间距与圆角</a>
+            <a href="foundations.html#material">材质层级</a>
+            <a href="foundations.html#motion">动效</a>
+          </div>
+          <div class="site-foot__col">
+            <p class="micro">组件</p>
+            <a href="components.html#cat-nav">导航</a>
+            <a href="components.html#cat-form">表单</a>
+            <a href="components.html#cat-action">操作</a>
+            <a href="components.html#cat-feedback">反馈</a>
+          </div>
+          <div class="site-foot__col">
+            <p class="micro">页面模板</p>
+            <a href="templates.html#tpl-detail">内容详情页</a>
+            <a href="templates.html#tpl-list">列表与筛选页</a>
+            <a href="templates.html#tpl-settings">设置表单页</a>
+          </div>
+        </div>
+      </div>
+      <div class="site-foot__bottom">
+        <span>© 2026 Tactile UI · MITNC-1.0</span>
+        <span>原生 CSS 与 JS，无构建步骤</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

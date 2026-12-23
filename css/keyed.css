@@ -8,6 +8,10 @@
 
 :root {
   --r: 1;
+  --groove-dark: rgb(34 34 32 / calc(0.18 + var(--r) * 0.28));
+  --groove-light: rgb(255 255 255 / calc(0.28 + var(--r) * 0.55));
+  --emboss-top: rgb(255 255 255 / calc(0.18 + var(--r) * 0.55));
+  --emboss-low: rgb(0 0 0 / calc(var(--r) * 0.14));
 }
 
 .keypanel,
@@ -25,10 +29,6 @@
 
 .keypanel {
   --cols: 3;
-  --groove-dark: rgb(34 34 32 / calc(0.18 + var(--r) * 0.28));
-  --groove-light: rgb(255 255 255 / calc(0.28 + var(--r) * 0.55));
-  --emboss-top: rgb(255 255 255 / calc(0.18 + var(--r) * 0.55));
-  --emboss-low: rgb(0 0 0 / calc(var(--r) * 0.14));
   position: relative;
   display: grid;
   grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
@@ -41,8 +41,8 @@
   user-select: none;
   -webkit-user-select: none;
   box-shadow:
-    0 calc(8px + var(--r) * 24px) calc(20px + var(--r) * 44px) rgb(0 0 0 / calc(0.22 + var(--r) * 0.33)),
-    0 2px 3px rgb(0 0 0 / 0.3),
+    0 calc(6px + var(--r) * 12px) calc(14px + var(--r) * 22px) rgb(64 52 36 / calc(0.14 + var(--r) * 0.16)),
+    0 1px 2px rgb(64 52 36 / 0.22),
     inset 0 calc(1px + var(--r) * 1.5px) 0 rgb(255 255 255 / calc(0.55 + var(--r) * 0.3)),
     inset 0 0 0 1px rgb(255 255 255 / 0.14);
 }
@@ -51,7 +51,15 @@
   --cols: 2;
 }
 
-.keypanel--media {
+.keypanel[data-cols="3"] {
+  --cols: 3;
+}
+
+.keypanel[data-cols="4"] {
+  --cols: 4;
+}
+
+.keypanel--pad {
   aspect-ratio: 3 / 2;
 }
 
@@ -175,7 +183,7 @@
 
 .tkey:focus-visible {
   z-index: 4;
-  outline: 2px solid #ffffff;
+  outline: 2px solid var(--focus, #c9451c);
   outline-offset: -4px;
 }
 
@@ -208,6 +216,14 @@
   overflow: visible;
 }
 
+.tkey__icon--line {
+  fill: none;
+  stroke: url(#keyInk);
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .tkey__label {
   color: #555552;
   font-size: 15px;
@@ -220,12 +236,12 @@
     0 1px 0 rgb(255 255 255 / 0.62);
 }
 
-.keypanel--media .tkey {
+.keypanel--pad .tkey {
   gap: 12px;
   padding: 20px 8px 18px;
 }
 
-.keypanel--media .tkey__icon {
+.keypanel--pad .tkey__icon {
   width: 31px;
   height: 31px;
 }
@@ -372,14 +388,14 @@
 
 .fader {
   width: 100%;
-  padding: 15px 18px 17px;
-  border-radius: 16px;
-  background: linear-gradient(180deg, #242426 0%, #1b1b1d 100%);
-  color: #f4f4f2;
+  padding: 14px 18px 16px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fbfaf7 0%, #f6f3ed 100%);
+  color: var(--ink-2, #4c4943);
   box-shadow:
-    0 16px 34px rgb(0 0 0 / 0.36),
-    inset 0 1px 0 rgb(255 255 255 / 0.09),
-    inset 0 0 0 1px rgb(255 255 255 / 0.05);
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 0 0 1px rgba(64, 52, 36, 0.09),
+    0 1px 2px rgba(64, 52, 36, 0.05);
 }
 
 .fader__labels {
@@ -387,8 +403,8 @@
   align-items: baseline;
   justify-content: space-between;
   margin-bottom: 12px;
-  color: #f4f4f2;
-  font-size: 15px;
+  color: var(--ink-2, #4c4943);
+  font-size: 14px;
   font-weight: 500;
   letter-spacing: -0.005em;
 }
@@ -396,7 +412,7 @@
 .fader__input {
   display: block;
   width: 100%;
-  height: 24px;
+  height: 26px;
   margin: 0;
   padding: 0;
   border: 0;
@@ -408,44 +424,58 @@
 }
 
 .fader__input::-webkit-slider-runnable-track {
-  height: 4px;
+  height: 8px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #f5f5f3 0%, #f5f5f3 var(--fill), #555558 var(--fill), #555558 100%);
+  background:
+    linear-gradient(90deg, #ef7c50 0%, #ce451c 100%) 0 0 / var(--fill) 100% no-repeat,
+    linear-gradient(180deg, #e2ddd3 0%, #ede9e1 100%);
+  box-shadow:
+    inset 0 1px 2px rgba(64, 52, 36, 0.26),
+    0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 .fader__input::-moz-range-track {
-  height: 4px;
+  height: 8px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #f5f5f3 0%, #f5f5f3 var(--fill), #555558 var(--fill), #555558 100%);
+  background:
+    linear-gradient(90deg, #ef7c50 0%, #ce451c 100%) 0 0 / var(--fill) 100% no-repeat,
+    linear-gradient(180deg, #e2ddd3 0%, #ede9e1 100%);
+  box-shadow:
+    inset 0 1px 2px rgba(64, 52, 36, 0.26),
+    0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 .fader__input::-webkit-slider-thumb {
-  width: 24px;
-  height: 24px;
-  margin-top: -10px;
+  width: 26px;
+  height: 26px;
+  margin-top: -9px;
   border: 0;
   border-radius: 50%;
-  background: radial-gradient(circle at 36% 30%, #ffffff 0%, #f1f1ee 56%, #d2d2ce 100%);
+  background: radial-gradient(circle at 36% 30%, #ffffff 0%, #f4f2ee 52%, #d9d5cc 100%);
   box-shadow:
-    0 2px 5px rgb(0 0 0 / 0.5),
-    inset 0 1px 1px rgb(255 255 255 / 0.9);
+    0 3px 6px rgba(64, 52, 36, 0.34),
+    0 1px 1px rgba(64, 52, 36, 0.24),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95),
+    0 0 0 1px rgba(64, 52, 36, 0.08);
   appearance: none;
   -webkit-appearance: none;
 }
 
 .fader__input::-moz-range-thumb {
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
   border: 0;
   border-radius: 50%;
-  background: radial-gradient(circle at 36% 30%, #ffffff 0%, #f1f1ee 56%, #d2d2ce 100%);
+  background: radial-gradient(circle at 36% 30%, #ffffff 0%, #f4f2ee 52%, #d9d5cc 100%);
   box-shadow:
-    0 2px 5px rgb(0 0 0 / 0.5),
-    inset 0 1px 1px rgb(255 255 255 / 0.9);
+    0 3px 6px rgba(64, 52, 36, 0.34),
+    0 1px 1px rgba(64, 52, 36, 0.24),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95),
+    0 0 0 1px rgba(64, 52, 36, 0.08);
 }
 
 .fader__input:focus-visible {
-  outline: 2px solid #ffffff;
+  outline: 2px solid var(--focus, #c9451c);
   outline-offset: 5px;
   border-radius: 6px;
 }
@@ -469,12 +499,12 @@
     font-size: 13px;
   }
 
-  .keypanel--media .tkey {
+  .keypanel--pad .tkey {
     gap: 9px;
     padding: 14px 4px;
   }
 
-  .keypanel--media .tkey__icon {
+  .keypanel--pad .tkey__icon {
     width: 25px;
     height: 25px;
   }
