@@ -1,0 +1,515 @@
+/* ==========================================================================
+   Tactile UI — keyed surfaces
+   Keyed panels share one quiet slab: a single gradient across the group,
+   1px grooves with a 1px highlight below, top-to-bottom icon shading,
+   letterpressed labels, 4px texture, soft light from above and one
+   adjustable emboss value (--r, from 0 = Flat to 1 = Realistic).
+   ========================================================================== */
+
+:root {
+  --r: 1;
+}
+
+.keypanel,
+.keypanel *,
+.keypanel *::before,
+.keypanel *::after,
+.fader,
+.fader *,
+.fader *::before,
+.fader *::after {
+  box-sizing: border-box;
+}
+
+/* Key panel --------------------------------------------------------------- */
+
+.keypanel {
+  --cols: 3;
+  --groove-dark: rgb(34 34 32 / calc(0.18 + var(--r) * 0.28));
+  --groove-light: rgb(255 255 255 / calc(0.28 + var(--r) * 0.55));
+  --emboss-top: rgb(255 255 255 / calc(0.18 + var(--r) * 0.55));
+  --emboss-low: rgb(0 0 0 / calc(var(--r) * 0.14));
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  width: 100%;
+  overflow: hidden;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #e9e9e7 0%, #dfdfdc 42%, #d2d1ce 100%);
+  color: #575754;
+  isolation: isolate;
+  user-select: none;
+  -webkit-user-select: none;
+  box-shadow:
+    0 calc(8px + var(--r) * 24px) calc(20px + var(--r) * 44px) rgb(0 0 0 / calc(0.22 + var(--r) * 0.33)),
+    0 2px 3px rgb(0 0 0 / 0.3),
+    inset 0 calc(1px + var(--r) * 1.5px) 0 rgb(255 255 255 / calc(0.55 + var(--r) * 0.3)),
+    inset 0 0 0 1px rgb(255 255 255 / 0.14);
+}
+
+.keypanel[data-cols="2"] {
+  --cols: 2;
+}
+
+.keypanel--media {
+  aspect-ratio: 3 / 2;
+}
+
+.keypanel--segmented {
+  min-height: 94px;
+}
+
+.keypanel--stepper {
+  min-height: 108px;
+}
+
+.keypanel--toggle {
+  min-height: 112px;
+}
+
+/* Shared 4px texture and soft top light, drawn above the cells so both
+   stay aligned across every key instead of restarting at each seam. */
+.keypanel::before,
+.keypanel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.keypanel::before {
+  z-index: 2;
+  background: repeating-linear-gradient(180deg, rgb(0 0 0 / 0.055) 0 1px, transparent 1px 4px);
+  opacity: calc(0.2 + var(--r) * 0.58);
+}
+
+.keypanel::after {
+  z-index: 3;
+  background:
+    radial-gradient(120% 100% at 50% 0%, rgb(255 255 255 / 0.55) 0%, rgb(255 255 255 / 0) 55%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.05) 0%, rgb(0 0 0 / 0.04) 60%, rgb(0 0 0 / 0.14) 100%);
+  opacity: calc(0.28 + var(--r) * 0.56);
+}
+
+/* Cells ------------------------------------------------------------------- */
+
+.tcell {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  min-width: 0;
+  padding: 18px 10px;
+  color: #575754;
+  font: inherit;
+  text-align: center;
+  background-image: linear-gradient(
+    180deg,
+    rgb(255 255 255 / calc(var(--r) * 0.26)) 0%,
+    rgb(255 255 255 / calc(var(--r) * 0.06)) 18%,
+    rgb(255 255 255 / 0) 45%,
+    rgb(0 0 0 / 0) 70%,
+    rgb(0 0 0 / calc(var(--r) * 0.1)) 100%
+  );
+  box-shadow:
+    inset 0 calc(1px + var(--r) * 2px) 0 var(--emboss-top),
+    inset 0 calc(-1px - var(--r) * 3px) calc(var(--r) * 7px) var(--emboss-low),
+    inset calc(var(--r) * 1px) 0 0 rgb(255 255 255 / calc(var(--r) * 0.3)),
+    inset calc(var(--r) * -1px) 0 0 rgb(0 0 0 / calc(var(--r) * 0.05));
+}
+
+/* 1px dark groove with a 1px highlight on its lower/right side */
+.tcell::before,
+.tcell::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.tcell::before {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  background: linear-gradient(90deg, var(--groove-dark) 0 1px, var(--groove-light) 1px 2px);
+}
+
+.tcell::after {
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(180deg, var(--groove-dark) 0 1px, var(--groove-light) 1px 2px);
+}
+
+.keypanel .tcell:nth-child(3n + 1)::before,
+.keypanel[data-cols="2"] .tcell:nth-child(2n + 1)::before,
+.keypanel .tcell:nth-child(-n + 3)::after {
+  opacity: 0;
+}
+
+/* Keys -------------------------------------------------------------------- */
+
+.tkey {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.tkey > * {
+  transition: transform 0.12s ease;
+}
+
+@media (hover: hover) {
+  .tkey:hover:not(:disabled) {
+    background-color: rgb(255 255 255 / 0.16);
+  }
+}
+
+.tkey:focus-visible {
+  z-index: 4;
+  outline: 2px solid #ffffff;
+  outline-offset: -4px;
+}
+
+.tkey:active:not(:disabled),
+.tkey.is-selected {
+  background-color: rgb(38 38 34 / 0.04);
+  background-image: none;
+  box-shadow:
+    inset 0 3px 7px rgb(35 35 30 / 0.24),
+    inset 0 -1px 0 rgb(255 255 255 / 0.42);
+}
+
+.tkey:active:not(:disabled) > *,
+.tkey.is-selected > * {
+  transform: translateY(1px);
+}
+
+.tkey:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+}
+
+/* Shaded icons and letterpress labels ------------------------------------ */
+
+.tkey__icon {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  fill: url(#keyInk);
+  overflow: visible;
+}
+
+.tkey__label {
+  color: #555552;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  text-shadow:
+    0 -1px 0 rgb(28 28 25 / 0.45),
+    0 1px 0 rgb(255 255 255 / 0.62);
+}
+
+.keypanel--media .tkey {
+  gap: 12px;
+  padding: 20px 8px 18px;
+}
+
+.keypanel--media .tkey__icon {
+  width: 31px;
+  height: 31px;
+}
+
+.keypanel--segmented .tkey {
+  gap: 0;
+  padding: 0 10px;
+}
+
+/* Stepper ----------------------------------------------------------------- */
+
+.tstep__display {
+  gap: 2px;
+  padding: 12px 8px;
+}
+
+.tstep__label {
+  color: #777771;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow:
+    0 -1px 0 rgb(28 28 25 / 0.32),
+    0 1px 0 rgb(255 255 255 / 0.62);
+}
+
+.tstep__value {
+  color: #4f4f4c;
+  font-size: 32px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-shadow:
+    0 -1px 0 rgb(28 28 25 / 0.48),
+    0 1px 0 rgb(255 255 255 / 0.68);
+}
+
+/* Toggle readout + porcelain rocker --------------------------------------- */
+
+.tkey--readout {
+  gap: 6px;
+  align-items: flex-start;
+  padding: 16px 22px;
+  text-align: left;
+  cursor: default;
+}
+
+.tkey--readout .tkey__label {
+  font-size: 16px;
+}
+
+.tkey__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #777771;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-shadow:
+    0 -1px 0 rgb(28 28 25 / 0.3),
+    0 1px 0 rgb(255 255 255 / 0.6);
+}
+
+.tkey__led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #b3b2ad;
+  box-shadow:
+    inset 0 1px 1px rgb(0 0 0 / 0.38),
+    0 1px 0 rgb(255 255 255 / 0.62);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.keypanel--toggle.is-on .tkey__led {
+  background: #d85326;
+  box-shadow:
+    inset 0 1px 1px rgb(90 25 6 / 0.45),
+    0 0 8px rgb(216 83 38 / 0.55),
+    0 1px 0 rgb(255 255 255 / 0.5);
+}
+
+.tkey--switch {
+  padding: 14px;
+}
+
+.rocker {
+  position: relative;
+  display: block;
+  width: 92px;
+  height: 42px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #b7b6b1 0%, #c9c8c4 100%);
+  box-shadow:
+    inset 0 2px 5px rgb(0 0 0 / 0.34),
+    inset 0 -1px 0 rgb(255 255 255 / 0.55),
+    0 1px 0 rgb(255 255 255 / 0.62);
+  transition: background 0.2s ease;
+}
+
+.rocker__knob {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 32px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f0ec 48%, #d7d5cf 100%);
+  box-shadow:
+    0 2px 4px rgb(0 0 0 / 0.34),
+    0 0 0 1px rgb(0 0 0 / 0.08),
+    inset 0 1px 0 rgb(255 255 255 / 0.95),
+    inset 0 -1px 0 rgb(0 0 0 / 0.08);
+  transition: transform 0.22s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+
+.rocker__grip {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #d1cfc9 0%, #e8e7e2 100%);
+  box-shadow:
+    inset 0 1px 2px rgb(0 0 0 / 0.22),
+    0 1px 0 rgb(255 255 255 / 0.75);
+}
+
+.keypanel--toggle.is-on .rocker {
+  background: linear-gradient(180deg, #a5a49f 0%, #b6b5b0 100%);
+}
+
+.keypanel--toggle.is-on .rocker__knob {
+  transform: translateX(30px);
+}
+
+/* Realism fader ----------------------------------------------------------- */
+
+.fader {
+  width: 100%;
+  padding: 15px 18px 17px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #242426 0%, #1b1b1d 100%);
+  color: #f4f4f2;
+  box-shadow:
+    0 16px 34px rgb(0 0 0 / 0.36),
+    inset 0 1px 0 rgb(255 255 255 / 0.09),
+    inset 0 0 0 1px rgb(255 255 255 / 0.05);
+}
+
+.fader__labels {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  color: #f4f4f2;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+}
+
+.fader__input {
+  display: block;
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  --fill: 100%;
+}
+
+.fader__input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f5f5f3 0%, #f5f5f3 var(--fill), #555558 var(--fill), #555558 100%);
+}
+
+.fader__input::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f5f5f3 0%, #f5f5f3 var(--fill), #555558 var(--fill), #555558 100%);
+}
+
+.fader__input::-webkit-slider-thumb {
+  width: 24px;
+  height: 24px;
+  margin-top: -10px;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, #ffffff 0%, #f1f1ee 56%, #d2d2ce 100%);
+  box-shadow:
+    0 2px 5px rgb(0 0 0 / 0.5),
+    inset 0 1px 1px rgb(255 255 255 / 0.9);
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.fader__input::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, #ffffff 0%, #f1f1ee 56%, #d2d2ce 100%);
+  box-shadow:
+    0 2px 5px rgb(0 0 0 / 0.5),
+    inset 0 1px 1px rgb(255 255 255 / 0.9);
+}
+
+.fader__input:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 5px;
+  border-radius: 6px;
+}
+
+/* Reduced motion ---------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .tkey,
+  .tkey > *,
+  .rocker,
+  .rocker__knob,
+  .tkey__led {
+    transition: none;
+  }
+}
+
+/* Small screens ----------------------------------------------------------- */
+
+@media (max-width: 560px) {
+  .tkey__label {
+    font-size: 13px;
+  }
+
+  .keypanel--media .tkey {
+    gap: 9px;
+    padding: 14px 4px;
+  }
+
+  .keypanel--media .tkey__icon {
+    width: 25px;
+    height: 25px;
+  }
+
+  .keypanel--segmented {
+    min-height: 78px;
+  }
+
+  .keypanel--stepper {
+    min-height: 92px;
+  }
+
+  .keypanel--toggle {
+    min-height: 100px;
+  }
+
+  .tkey--readout {
+    padding: 14px 16px;
+  }
+
+  .tkey--readout .tkey__label {
+    font-size: 14px;
+  }
+
+  .rocker {
+    width: 78px;
+    height: 38px;
+  }
+
+  .rocker__knob {
+    width: 44px;
+    height: 28px;
+  }
+
+  .keypanel--toggle.is-on .rocker__knob {
+    transform: translateX(24px);
+  }
+}

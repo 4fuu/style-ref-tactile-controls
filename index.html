@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tactile UI — glass buttons and keyed controls</title>
+  <meta name="description" content="A component library of glass-bezel buttons and softly sculpted keyed panels, built with vanilla CSS and JS.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23e5e5e3'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23ce451c'/%3E%3Ccircle cx='16' cy='11.5' r='5' fill='%23f3946c' opacity='.55'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tactile.css">
+  <link rel="stylesheet" href="css/keyed.css">
+  <link rel="stylesheet" href="css/showcase.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="keyInk" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="20">
+        <stop offset="0" stop-color="#3d3d3b"/>
+        <stop offset="1" stop-color="#7b7b77"/>
+      </linearGradient>
+    </defs>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12.5 5.5 19 12l-6.5 6.5"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+
+    <symbol id="i-key-prev" viewBox="0 0 28 24">
+      <rect x="3" y="4.5" width="2.8" height="15" rx="1"/>
+      <path d="M24.5 5.6v12.8L14.9 12z"/>
+      <path d="M14.5 5.6v12.8L5.4 12z"/>
+    </symbol>
+    <symbol id="i-key-next" viewBox="0 0 28 24">
+      <rect x="22.2" y="4.5" width="2.8" height="15" rx="1"/>
+      <path d="M3.5 5.6v12.8L13.1 12z"/>
+      <path d="M13.5 5.6v12.8L22.6 12z"/>
+    </symbol>
+    <symbol id="i-key-pause" viewBox="0 0 24 24">
+      <rect x="6.3" y="4" width="4.5" height="16" rx="1.1"/>
+      <rect x="13.2" y="4" width="4.5" height="16" rx="1.1"/>
+    </symbol>
+    <symbol id="i-key-play" viewBox="0 0 24 24">
+      <path d="M7.6 4.6v14.8c0 .7.8 1.1 1.4.7l11.4-7.4c.5-.4.5-1.1 0-1.5L9 4c-.6-.5-1.4-.1-1.4.6z"/>
+    </symbol>
+    <symbol id="i-key-minus" viewBox="0 0 24 24">
+      <rect x="4.5" y="10.7" width="15" height="2.6" rx="1.3"/>
+    </symbol>
+    <symbol id="i-key-plus" viewBox="0 0 24 24">
+      <path d="M10.7 4.5h2.6v6.2h6.2v2.6h-6.2v6.2h-2.6v-6.2H4.5v-2.6h6.2z"/>
+    </symbol>
+    <symbol id="i-key-vol-x" viewBox="0 0 24 24">
+      <path d="M3 9.3h3.3L11 5.3v13.4l-4.7-4H3z"/>
+      <path d="M15 9.2l5 5.6M20 9.2l-5 5.6" fill="none" stroke="url(#keyInk)" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <header class="topbar">
+    <a class="brand" href="#top">
+      <span class="brand__mark" aria-hidden="true"></span>
+      Tactile
+      <span class="brand__meta">Glass and keyed controls</span>
+    </a>
+    <div class="topbar__right">
+      <span>v1.0</span>
+      <a href="#usage">Usage</a>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <nav aria-label="Sections">
+        <p class="sidebar__label">Components</p>
+        <a class="nav-link" href="#overview">Overview</a>
+        <a class="nav-link" href="#media-panel">Media panel</a>
+        <a class="nav-link" href="#glass-button">Glass button</a>
+        <a class="nav-link" href="#segmented">Segmented keys</a>
+        <a class="nav-link" href="#stepper">Stepper</a>
+        <a class="nav-link" href="#toggle">Tactile toggle</a>
+        <p class="sidebar__label">Foundations</p>
+        <a class="nav-link" href="#principles">Principles</a>
+        <p class="sidebar__label">More</p>
+        <a class="nav-link" href="#usage">Usage</a>
+      </nav>
+    </aside>
+
+    <main class="content" id="main">
+      <div class="page">
+        <section class="section" id="overview">
+          <header class="page__head">
+            <h1>Glass and keyed controls</h1>
+            <p class="page__lede">Two families built on the same restraint: glass-bezel buttons for actions, and keyed panels that follow the surface rules of the second reference. Light and shadow do the work; nothing else is added.</p>
+          </header>
+          <div class="prose">
+            <p>Keyed panels are cut from one surface. A single gradient spans every cell, grooves are a 1px dark line with a 1px light line below, icons shade top to bottom, labels are letterpressed, texture is a faint 4px stripe, and one Realism fader controls how much emboss shows.</p>
+            <p>Everything is hand-built CSS and vanilla JS with no dependencies. Open <a href="#usage">Usage</a> for the class names and copyable markup.</p>
+          </div>
+        </section>
+
+        <!-- Media panel -->
+        <section class="section" id="media-panel">
+          <div class="section__head">
+            <h2>Media panel</h2>
+            <p>Six keys cut from one surface. One gradient spans the whole pad; grooves, icon shading, letterpress, texture and top light are shared instead of repeated per key. Pause, Mute and the volume keys change the state; the fader sets the emboss for every keyed panel on this page.</p>
+          </div>
+          <div class="demo">
+            <div class="demo__stage demo__stage--dark demo__stage--media">
+              <div class="key-stage">
+                <div class="keypanel keypanel--media" data-cols="3" data-media role="group" aria-label="Media controls">
+                  <button type="button" class="tcell tkey" data-action="prev">
+                    <svg class="tkey__icon" aria-hidden="true"><use href="#i-key-prev"/></svg>
+                    <span class="tkey__label">Previous</span>
+                  </button>
+                  <button type="button" class="tcell tkey" data-action="play">
+                    <svg class="tkey__icon" aria-hidden="true"><use data-play-icon href="#i-key-pause"/></svg>
+                    <span class="tkey__label" data-play-label>Pause</span>
+                  </button>
+                  <button type="button" class="tcell tkey" data-action="next">
+                    <svg class="tkey__icon" aria-hidden="true"><use href="#i-key-next"/></svg>
+                    <span class="tkey__label">Next</span>
+                  </button>
+                  <button type="button" class="tcell tkey" data-action="vol-down">
+                    <svg class="tkey__icon" aria-hidden="true"><use href="#i-key-minus"/></svg>
+                    <span class="tkey__label">Volume Down</span>
+                  </button>
+                  <button type="button" class="tcell tkey" data-action="mute" aria-pressed="false">
+                    <svg class="tkey__icon" aria-hidden="true"><use href="#i-key-vol-x"/></svg>
+                    <span class="tkey__label" data-mute-label>Mute</span>
+                  </button>
+                  <button type="button" class="tcell tkey" data-action="vol-up">
+                    <svg class="tkey__icon" aria-hidden="true"><use href="#i-key-plus"/></svg>
+                    <span class="tkey__label">Volume Up</span>
+                  </button>
+                </div>
+                <div class="fader">
+                  <div class="fader__labels" aria-hidden="true"><span>Flat</span><span>Realistic</span></div>
+                  <input class="fader__input" type="range" min="0" max="100" step="1" value="100" data-realism aria-label="Skeuomorphism level, from Flat to Realistic">
+                </div>
+              </div>
+            </div>
+            <div class="demo__bar">
+              <span data-media-status aria-live="polite">Playing · Track 1 of 3 · Volume 5</span>
+              <span class="demo__keys"><kbd>Tab</kbd><kbd>Enter</kbd></span>
+            </div>
+          </div>
+          <div class="code">
+            <div class="code__bar"><span>HTML</span><button type="button" class="code__copy" data-copy-code>Copy</button></div>
+            <pre><code data-lang="html">&lt;div class="keypanel keypanel--media" data-cols="3" data-media&gt;
+  &lt;button type="button" class="tcell tkey" data-action="prev"&gt;
+    &lt;svg class="tkey__icon"&gt;&lt;use href="#i-key-prev"/&gt;&lt;/svg&gt;
+    &lt;span class="tkey__label"&gt;Previous&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;!-- pause/play, next, volume down, mute, volume up --&gt;
+&lt;/div&gt;
+
+&lt;input class="fader__input" type="range" data-realism
+       min="0" max="100" value="100" aria-label="Skeuomorphism level"&gt;</code></pre>
+          </div>
+        </section>
+
+        <!-- Glass button -->
+        <section class="section" id="glass-button">
+          <div class="section__head">
+            <h2>Glass button</h2>
+            <p>A glass bezel around a moulded surface, with a recessed icon badge. The top row shows the large size from the first reference reel; the bottom row shows the compact size across all four finishes.</p>
+          </div>
+          <div class="demo">
+            <div class="demo__stage demo__stage--buttons">
+              <button type="button" class="tac-btn tac-btn--ember tac-btn--lg">
+                <span class="tac-btn__label">Update seats</span>
+                <span class="tac-btn__badge"><svg class="ic" aria-hidden="true"><use href="#i-arrow-up"/></svg></span>
+              </button>
+              <button type="button" class="tac-btn tac-btn--porcelain tac-btn--lg">
+                <span class="tac-btn__label">View invoices</span>
+                <span class="tac-btn__badge"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+              </button>
+              <button type="button" class="tac-btn tac-btn--porcelain tac-btn--lg tac-btn--icon" aria-label="Back">
+                <svg class="ic" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+              </button>
+              <div class="demo__divider" aria-hidden="true"></div>
+              <button type="button" class="tac-btn tac-btn--ember tac-btn--sm">
+                <span class="tac-btn__label">Update seats</span>
+                <span class="tac-btn__badge"><svg class="ic" aria-hidden="true"><use href="#i-arrow-up"/></svg></span>
+              </button>
+              <button type="button" class="tac-btn tac-btn--porcelain tac-btn--sm">
+                <span class="tac-btn__label">View invoices</span>
+                <span class="tac-btn__badge"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+              </button>
+              <button type="button" class="tac-btn tac-btn--graphite tac-btn--sm">
+                <span class="tac-btn__label">Add member</span>
+                <span class="tac-btn__badge"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></span>
+              </button>
+              <button type="button" class="tac-btn tac-btn--cobalt tac-btn--sm">
+                <span class="tac-btn__label">Publish</span>
+                <span class="tac-btn__badge"><svg class="ic" aria-hidden="true"><use href="#i-arrow-up"/></svg></span>
+              </button>
+            </div>
+            <div class="demo__bar">
+              <span>Glass bezel, moulded surface, recessed badge</span>
+              <span class="demo__keys"><kbd>Tab</kbd><kbd>Enter</kbd></span>
+            </div>
+          </div>
+          <div class="code">
+            <div class="code__bar"><span>HTML</span><button type="button" class="code__copy" data-copy-code>Copy</button></div>
+            <pre><code data-lang="html">&lt;button type="button" class="tac-btn tac-btn--ember tac-btn--lg"&gt;
+  &lt;span class="tac-btn__label"&gt;Update seats&lt;/span&gt;
+  &lt;span class="tac-btn__badge"&gt;&lt;svg class="ic"&gt;&lt;use href="#i-arrow-up"/&gt;&lt;/svg&gt;&lt;/span&gt;
+&lt;/button&gt;
+
+&lt;!-- finishes: --ember · --porcelain · --graphite · --cobalt --&gt;
+&lt;!-- sizes: --sm 40px · default 50px · --lg 62px --&gt;</code></pre>
+          </div>
+        </section>
+
+        <!-- Segmented keys -->
+        <section class="section" id="segmented">
+          <div class="section__head">
+            <h2>Segmented keys</h2>
+            <p>A one-row panel for exclusive choices. The chosen key stays pressed into the shared surface; the gradient, 4px texture and top light keep running underneath.</p>
+          </div>
+          <div class="demo">
+            <div class="demo__stage demo__stage--dark demo__stage--compact">
+              <div class="key-stage key-stage--narrow">
+                <div class="keypanel keypanel--segmented" data-cols="3" data-segmented role="group" aria-label="Billing period">
+                  <button type="button" class="tcell tkey is-selected" data-value="Monthly" aria-pressed="true">
+                    <span class="tkey__label">Monthly</span>
+                  </button>
+                  <button type="button" class="tcell tkey" data-value="Yearly" aria-pressed="false">
+                    <span class="tkey__label">Yearly</span>
+                  </button>
+                  <button type="button" class="tcell tkey" data-value="Lifetime" aria-pressed="false">
+                    <span class="tkey__label">Lifetime</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="demo__bar">
+              <span data-segmented-status aria-live="polite">Billing: Monthly</span>
+              <span class="demo__keys"><kbd>Tab</kbd><kbd>Enter</kbd></span>
+            </div>
+          </div>
+          <div class="code">
+            <div class="code__bar"><span>HTML</span><button type="button" class="code__copy" data-copy-code>Copy</button></div>
+            <pre><code data-lang="html">&lt;div class="keypanel keypanel--segmented" data-cols="3" data-segmented&gt;
+  &lt;button type="button" class="tcell tkey is-selected" data-value="Monthly"
+          aria-pressed="true"&gt;&lt;span class="tkey__label"&gt;Monthly&lt;/span&gt;&lt;/button&gt;
+  &lt;button type="button" class="tcell tkey" data-value="Yearly"
+          aria-pressed="false"&gt;&lt;span class="tkey__label"&gt;Yearly&lt;/span&gt;&lt;/button&gt;
+  &lt;button type="button" class="tcell tkey" data-value="Lifetime"
+          aria-pressed="false"&gt;&lt;span class="tkey__label"&gt;Lifetime&lt;/span&gt;&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </section>
+
+        <!-- Stepper -->
+        <section class="section" id="stepper">
+          <div class="section__head">
+            <h2>Stepper</h2>
+            <p>A three-cell panel for a single number. The middle cell is letterpress rather than a key, so the value reads as part of the same slab; the outer keys stop at zero and twelve.</p>
+          </div>
+          <div class="demo">
+            <div class="demo__stage demo__stage--dark demo__stage--compact">
+              <div class="key-stage key-stage--narrow">
+                <div class="keypanel keypanel--stepper" data-cols="3" data-stepper data-min="0" data-max="12" role="group" aria-label="Guests">
+                  <button type="button" class="tcell tkey" data-step="-1">
+                    <svg class="tkey__icon" aria-hidden="true"><use href="#i-key-minus"/></svg>
+                    <span class="tkey__label">Fewer</span>
+                  </button>
+                  <div class="tcell tstep__display">
+                    <span class="tstep__label">Guests</span>
+                    <output class="tstep__value" data-step-value aria-live="polite">2</output>
+                  </div>
+                  <button type="button" class="tcell tkey" data-step="1">
+                    <svg class="tkey__icon" aria-hidden="true"><use href="#i-key-plus"/></svg>
+                    <span class="tkey__label">More</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="demo__bar">
+              <span data-stepper-status aria-live="polite">2 guests</span>
+              <span class="demo__keys"><kbd>Tab</kbd><kbd>Enter</kbd></span>
+            </div>
+          </div>
+          <div class="code">
+            <div class="code__bar"><span>HTML</span><button type="button" class="code__copy" data-copy-code>Copy</button></div>
+            <pre><code data-lang="html">&lt;div class="keypanel keypanel--stepper" data-cols="3" data-stepper
+     data-min="0" data-max="12"&gt;
+  &lt;button type="button" class="tcell tkey" data-step="-1"&gt;
+    &lt;svg class="tkey__icon"&gt;&lt;use href="#i-key-minus"/&gt;&lt;/svg&gt;
+    &lt;span class="tkey__label"&gt;Fewer&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;div class="tcell tstep__display"&gt;
+    &lt;span class="tstep__label"&gt;Guests&lt;/span&gt;
+    &lt;output class="tstep__value" data-step-value&gt;2&lt;/output&gt;
+  &lt;/div&gt;
+  &lt;button type="button" class="tcell tkey" data-step="1"&gt;More&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </section>
+
+        <!-- Tactile toggle -->
+        <section class="section" id="toggle">
+          <div class="section__head">
+            <h2>Tactile toggle</h2>
+            <p>A two-cell strip: a letterpress readout on the left and a porcelain rocker seated in a shallow groove on the right. The whole right cell is the switch.</p>
+          </div>
+          <div class="demo">
+            <div class="demo__stage demo__stage--dark demo__stage--compact">
+              <div class="key-stage key-stage--narrow">
+                <div class="keypanel keypanel--toggle" data-cols="2" data-toggle>
+                  <div class="tcell tkey--readout">
+                    <span class="tkey__label">Night mode</span>
+                    <span class="tkey__meta"><span class="tkey__led" aria-hidden="true"></span><span data-toggle-state>Off</span></span>
+                  </div>
+                  <button type="button" class="tcell tkey tkey--switch" role="switch" aria-checked="false" aria-label="Night mode">
+                    <span class="rocker" aria-hidden="true">
+                      <span class="rocker__knob"><span class="rocker__grip"></span></span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="demo__bar">
+              <span data-toggle-status aria-live="polite">Night mode: Off</span>
+              <span class="demo__keys"><kbd>Tab</kbd><kbd>Space</kbd></span>
+            </div>
+          </div>
+          <div class="code">
+            <div class="code__bar"><span>HTML</span><button type="button" class="code__copy" data-copy-code>Copy</button></div>
+            <pre><code data-lang="html">&lt;div class="keypanel keypanel--toggle" data-cols="2" data-toggle&gt;
+  &lt;div class="tcell tkey--readout"&gt;
+    &lt;span class="tkey__label"&gt;Night mode&lt;/span&gt;
+    &lt;span class="tkey__meta"&gt;&lt;span class="tkey__led"&gt;&lt;/span&gt;
+      &lt;span data-toggle-state&gt;Off&lt;/span&gt;&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;button type="button" class="tcell tkey tkey--switch" role="switch"
+          aria-checked="false" aria-label="Night mode"&gt;
+    &lt;span class="rocker"&gt;&lt;span class="rocker__knob"&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;/button&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </section>
+
+        <!-- Principles -->
+        <section class="section" id="principles">
+          <div class="section__head">
+            <h2>Surface rules</h2>
+            <p>Seven restrained moves from the second reference, applied to every keyed panel on this page. Each one is a line of CSS you can turn up or down, not a texture pack.</p>
+          </div>
+          <div class="rules">
+            <div class="rule">
+              <div class="rule__swatch rule__swatch--gradient" aria-hidden="true"></div>
+              <div><h3>One gradient</h3><p>Use one gradient across the whole group and make the top slightly lighter.</p></div>
+            </div>
+            <div class="rule">
+              <div class="rule__swatch rule__swatch--groove" aria-hidden="true"></div>
+              <div><h3>Grooves</h3><p>Draw a dark 1px line, then a lighter 1px line just below or beside it.</p></div>
+            </div>
+            <div class="rule">
+              <div class="rule__swatch rule__swatch--icon" aria-hidden="true"><svg class="tkey__icon"><use href="#i-key-pause"/></svg></div>
+              <div><h3>Icon shading</h3><p>Shade each icon from dark grey at the top to lighter grey at the bottom.</p></div>
+            </div>
+            <div class="rule">
+              <div class="rule__swatch rule__swatch--letterpress" aria-hidden="true"><span>Pause</span></div>
+              <div><h3>Letterpress</h3><p>Darken the top 1px of each letter and add a 1px highlight just below.</p></div>
+            </div>
+            <div class="rule">
+              <div class="rule__swatch rule__swatch--texture" aria-hidden="true"></div>
+              <div><h3>Texture</h3><p>Add faint horizontal stripes, 4px apart, aligned across all keys.</p></div>
+            </div>
+            <div class="rule">
+              <div class="rule__swatch rule__swatch--light" aria-hidden="true"></div>
+              <div><h3>Soft light</h3><p>Light the panel softly from above and fade the light toward the corners.</p></div>
+            </div>
+            <div class="rule">
+              <div class="rule__swatch rule__swatch--dial" aria-hidden="true">
+                <span class="rule__dial-labels"><span>Flat</span><span>Realistic</span></span>
+                <span class="rule__dial-track"><span class="rule__dial-knob"></span></span>
+              </div>
+              <div><h3>One dial</h3><p>Keep the depth adjustable. Flat removes the emboss; Realistic adds the bevel and the shadow.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Usage -->
+        <section class="section" id="usage">
+          <div class="section__head">
+            <h2>Usage</h2>
+            <p>Static files, no build step. Open <code>index.html</code> directly or serve the folder with any static server.</p>
+          </div>
+          <div class="prose">
+            <ul>
+              <li><strong>Glass button</strong> — link <code>css/tactile.css</code>; build a button from <code>tac-btn</code>, a label, a badge and one finish modifier.</li>
+              <li><strong>Keyed surface</strong> — link <code>css/keyed.css</code>; wrap the group in <code>keypanel</code> with <code>data-cols</code>, and put every key or readout in a <code>tcell</code>. Add <code>tkey</code> to interactive cells.</li>
+              <li><strong>Realism</strong> — set <code>--r</code> on <code>:root</code> from 0 to 1. The <code>data-realism</code> range input does it for every panel; keep cells transparent so the shared gradient stays continuous.</li>
+              <li><strong>Behaviours</strong> — <code>js/controls.js</code> wires <code>data-media</code>, <code>data-segmented</code>, <code>data-stepper</code> and <code>data-toggle</code>; <code>js/tactile.js</code> handles copy buttons, code highlighting and scroll-spy.</li>
+              <li><strong>Accessibility</strong> — every control is a native button, output or range input; toggles use <code>aria-pressed</code> or <code>role="switch"</code> with <code>aria-checked</code>, and state lines use <code>aria-live</code>.</li>
+              <li><strong>Icons</strong> — both sets live in the inline sprite in <code>index.html</code>: stroke icons for glass buttons (<code>#i-arrow-up</code>, <code>#i-arrow-right</code>, <code>#i-chevron-left</code>, <code>#i-plus</code>) and shaded key icons (<code>#i-key-*</code>).</li>
+            </ul>
+          </div>
+          <div class="footer">
+            <span>Two reference reels rebuilt as a small component library.</span>
+            <span><a href="#top">Back to top</a></span>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/controls.js"></script>
+  <script src="js/tactile.js"></script>
+</body>
+</html>

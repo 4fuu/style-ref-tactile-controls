@@ -1,0 +1,379 @@
+/* ==========================================================================
+   Tactile UI — tokens, icons and the glass button
+   --------------------------------------------------------------------------
+   The glass-bezel button from the first reference reel: four finishes,
+   three sizes, and hover, press, focus and disabled states.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../assets/fonts/inter-latin.woff2") format("woff2");
+}
+
+:root {
+  --font-sans: "Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  --ember: #ce451c;
+  --ember-hi: #f3946c;
+  --porcelain: #fbfbfa;
+  --graphite: #3a3a39;
+  --cobalt: #2f62dd;
+
+  --focus: #c9451c;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Glass bezel — reserved for buttons */
+  --bezel-bg:
+    linear-gradient(180deg, rgba(255, 255, 255, 0) 42%, var(--bezel-warm, rgba(255, 255, 255, 0.36)) 80%, var(--bezel-sheen, rgba(255, 255, 255, 0.5)) 100%),
+    linear-gradient(180deg, #b6babe 0%, #bbbec1 22%, #c7c8ca 52%, #cecfcf 74%, #c3c4c5 88%, #d2d1d0 100%);
+  --bezel-edge:
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -0.5px 0 rgba(0, 0, 0, 0.22),
+    0 0 0 0.5px rgba(0, 0, 0, 0.12);
+}
+
+[class*="tac-"],
+[class*="tac-"]::before,
+[class*="tac-"]::after {
+  box-sizing: border-box;
+}
+
+/* Icons ------------------------------------------------------------------- */
+
+.ic {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  display: inline-block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: middle;
+}
+
+/* Glass button ------------------------------------------------------------
+   <button class="tac-btn tac-btn--ember">
+     <span class="tac-btn__label">Update seats</span>
+     <span class="tac-btn__badge"><svg class="ic"><use href="#i-arrow-up"/></svg></span>
+   </button>
+   ------------------------------------------------------------------------- */
+
+.tac-btn {
+  --h: 50px;
+  --bezel: 4px;
+  --pad: 22px;
+  --gap: 15px;
+  --badge: calc(var(--h) - var(--bezel) * 4);
+  --fs: 16.5px;
+  --is: 16px;
+  --radius: 999px;
+
+  --ink-btn: #fffaf6;
+  --surface: linear-gradient(
+    180deg,
+    #ffd2ba 0%,
+    #ef8155 1.6%,
+    #e1663c 5%,
+    #da572d 12%,
+    #d24c23 26%,
+    #cd4821 42%,
+    #c94620 60%,
+    #c6451f 78%,
+    #c64a24 89%,
+    #cf5b32 95%,
+    #dd6b43 98.4%,
+    #96441f 100%
+  );
+  --surface-shadow:
+    inset 0 1px 0 rgba(255, 224, 204, 0.45),
+    inset 0 -1px 0 rgba(90, 32, 10, 0.35),
+    0 1px 2px rgba(60, 18, 4, 0.55);
+  --ambient: rgba(150, 58, 22, 0.42);
+  --badge-hi: #4b3027;
+  --badge-lo: #34211b;
+  --badge-ink: #fff7f2;
+  --badge-ring: rgba(86, 32, 12, 0.55);
+  --text-shadow: 0 1px 1px rgba(96, 26, 0, 0.25);
+  --bezel-warm: rgba(226, 174, 154, 0.58);
+  --bezel-sheen: rgba(255, 236, 226, 0.65);
+  --glint: rgba(255, 255, 255, 0.32);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap);
+  height: var(--h);
+  padding: 0 var(--pad);
+  border: 0;
+  border-radius: var(--radius);
+  font: 500 var(--fs) / 1 var(--font-sans);
+  letter-spacing: -0.022em;
+  color: var(--ink-btn);
+  text-decoration: none;
+  text-shadow: var(--text-shadow);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  isolation: isolate;
+  background: var(--bezel-bg);
+  box-shadow:
+    var(--bezel-edge),
+    0 1.5px 2px rgba(40, 36, 30, 0.2),
+    0 6px 9px -3px var(--ambient),
+    0 16px 28px -10px var(--ambient);
+  transition:
+    transform 0.28s var(--spring),
+    box-shadow 0.28s var(--ease-out);
+}
+
+.tac-btn:has(.tac-btn__badge) {
+  padding-right: calc(var(--bezel) * 2);
+}
+
+.tac-btn::before {
+  content: "";
+  position: absolute;
+  inset: var(--bezel);
+  z-index: -2;
+  border-radius: inherit;
+  background: var(--surface);
+  box-shadow: var(--surface-shadow);
+  transition: filter 0.18s ease;
+}
+
+.tac-btn::after {
+  content: "";
+  position: absolute;
+  inset: var(--bezel);
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(90px 72px at var(--mx, 50%) var(--my, 0%), var(--glint), transparent 72%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.tac-btn__label {
+  position: relative;
+}
+
+.tac-btn__badge {
+  position: relative;
+  flex: none;
+  width: var(--badge);
+  height: var(--badge);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--badge-ink);
+  background: radial-gradient(110% 110% at 50% 22%, var(--badge-hi) 0%, var(--badge-lo) 78%);
+  box-shadow:
+    inset 0 1.5px 2.5px rgba(0, 0, 0, 0.5),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.1),
+    0 0 0 1.5px var(--badge-ring),
+    0 1px 1.5px rgba(0, 0, 0, 0.22);
+  transition: transform 0.28s var(--spring);
+}
+
+.tac-btn__badge .ic {
+  font-size: var(--is);
+  stroke-width: 2.2;
+}
+
+.tac-btn--sm {
+  --h: 40px;
+  --bezel: 3px;
+  --pad: 15px;
+  --gap: 12px;
+  --fs: 13px;
+  --is: 12.5px;
+  letter-spacing: -0.014em;
+}
+
+.tac-btn--lg {
+  --h: 62px;
+  --bezel: 5px;
+  --pad: 28px;
+  --gap: 18px;
+  --fs: 20.5px;
+  --is: 20px;
+}
+
+.tac-btn--icon {
+  width: var(--h);
+  padding: 0;
+  gap: 0;
+}
+
+.tac-btn--icon .ic {
+  font-size: var(--is);
+  stroke-width: 2.3;
+}
+
+.tac-btn--ember {
+  --ink-btn: #fffaf6;
+  --surface: linear-gradient(
+    180deg,
+    #ffd2ba 0%,
+    #ef8155 1.6%,
+    #e1663c 5%,
+    #da572d 12%,
+    #d24c23 26%,
+    #cd4821 42%,
+    #c94620 60%,
+    #c6451f 78%,
+    #c64a24 89%,
+    #cf5b32 95%,
+    #dd6b43 98.4%,
+    #96441f 100%
+  );
+  --surface-shadow:
+    inset 0 1px 0 rgba(255, 224, 204, 0.45),
+    inset 0 -1px 0 rgba(90, 32, 10, 0.35),
+    0 1px 2px rgba(60, 18, 4, 0.55);
+  --ambient: rgba(150, 58, 22, 0.42);
+  --badge-hi: #4b3128;
+  --badge-lo: #34211b;
+  --badge-ink: #fff7f2;
+  --badge-ring: rgba(86, 32, 12, 0.55);
+  --text-shadow: 0 1px 1px rgba(96, 26, 0, 0.25);
+  --bezel-warm: rgba(226, 174, 154, 0.58);
+  --bezel-sheen: rgba(255, 236, 226, 0.65);
+  --glint: rgba(255, 255, 255, 0.32);
+}
+
+.tac-btn--porcelain {
+  --ink-btn: #171716;
+  --surface: linear-gradient(180deg, #ffffff 0%, #fdfdfd 18%, #fafafa 58%, #f7f7f7 88%, #ebebea 97%, #dededd 100%);
+  --surface-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 -1px 0 rgba(0, 0, 0, 0.06),
+    0 1.5px 0 rgba(255, 255, 255, 0.92),
+    0 2.5px 2px rgba(0, 0, 0, 0.2);
+  --ambient: rgba(20, 20, 20, 0.28);
+  --badge-hi: #595958;
+  --badge-lo: #383837;
+  --badge-ink: #ffffff;
+  --badge-ring: rgba(0, 0, 0, 0.14);
+  --text-shadow: none;
+  --bezel-warm: rgba(255, 255, 255, 0.4);
+  --bezel-sheen: rgba(255, 255, 255, 0.55);
+  --glint: rgba(255, 255, 255, 0.7);
+}
+
+.tac-btn--graphite {
+  --ink-btn: #fbfaf8;
+  --surface: linear-gradient(180deg, #6d6d6b 0%, #585856 5%, #474745 22%, #393937 62%, #434341 88%, #5e5e5b 96%, #2b2b29 100%);
+  --surface-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+    0 1px 2px rgba(0, 0, 0, 0.55);
+  --ambient: rgba(0, 0, 0, 0.36);
+  --badge-hi: #2c2c2a;
+  --badge-lo: #141413;
+  --badge-ink: #ffffff;
+  --badge-ring: rgba(0, 0, 0, 0.55);
+  --text-shadow: 0 1px 1px rgba(0, 0, 0, 0.4);
+  --bezel-warm: rgba(60, 60, 58, 0.25);
+  --bezel-sheen: rgba(255, 255, 255, 0.25);
+  --glint: rgba(255, 255, 255, 0.22);
+}
+
+.tac-btn--cobalt {
+  --ink-btn: #f7faff;
+  --surface: linear-gradient(180deg, #8fb2f8 0%, #6d95f0 4%, #4c78e6 13%, #3865dc 36%, #315bd0 64%, #3c67dc 86%, #6c93ee 96.5%, #2c4fb6 100%);
+  --surface-shadow:
+    inset 0 1px 0 rgba(225, 236, 255, 0.55),
+    inset 0 -1px 0 rgba(160, 190, 255, 0.3),
+    0 1px 2px rgba(10, 25, 80, 0.5);
+  --ambient: rgba(34, 70, 170, 0.5);
+  --badge-hi: #26365f;
+  --badge-lo: #182546;
+  --badge-ink: #f4f8ff;
+  --badge-ring: rgba(14, 28, 70, 0.5);
+  --text-shadow: 0 1px 1px rgba(12, 28, 88, 0.3);
+  --bezel-warm: rgba(176, 200, 255, 0.5);
+  --bezel-sheen: rgba(226, 236, 255, 0.62);
+  --glint: rgba(255, 255, 255, 0.32);
+}
+
+@media (hover: hover) {
+  .tac-btn:hover:not(:disabled):not(.is-disabled) {
+    transform: translateY(-2px);
+    box-shadow:
+      var(--bezel-edge),
+      0 2px 3px rgba(40, 36, 30, 0.14),
+      0 9px 14px -5px var(--ambient),
+      0 22px 36px -12px var(--ambient);
+  }
+
+  .tac-btn:hover:not(:disabled):not(.is-disabled)::after {
+    opacity: 1;
+  }
+}
+
+.tac-btn.is-hover {
+  transform: translateY(-2px);
+  box-shadow:
+    var(--bezel-edge),
+    0 2px 3px rgba(40, 36, 30, 0.14),
+    0 9px 14px -5px var(--ambient),
+    0 22px 36px -12px var(--ambient);
+}
+
+.tac-btn.is-hover::after {
+  opacity: 1;
+}
+
+.tac-btn:active:not(:disabled):not(.is-disabled),
+.tac-btn.is-active {
+  transform: translateY(1px) scale(0.972);
+  box-shadow:
+    var(--bezel-edge),
+    0 1px 1px rgba(40, 36, 30, 0.22),
+    0 3px 5px -2px var(--ambient),
+    0 6px 10px -7px var(--ambient);
+  transition-duration: 0.08s;
+}
+
+.tac-btn:active:not(:disabled):not(.is-disabled)::before,
+.tac-btn.is-active::before {
+  filter: brightness(0.94) saturate(1.04);
+}
+
+.tac-btn:focus-visible,
+.tac-btn.is-focus {
+  outline: 2.5px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.tac-btn:disabled,
+.tac-btn.is-disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  filter: saturate(0.35);
+  box-shadow:
+    var(--bezel-edge),
+    0 1px 2px rgba(0, 0, 0, 0.1),
+    0 8px 16px -10px rgba(0, 0, 0, 0.25);
+}
+
+.tac-btn--block {
+  display: flex;
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tac-btn {
+    transition-duration: 0.01ms;
+  }
+}
