@@ -270,16 +270,13 @@
 }
 
 .hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 28px;
+  max-width: 348px;
   margin-top: 30px;
 }
 
-.hero__actions .section__link {
-  color: var(--ink-2);
-  font-size: 15px;
+.hero__actions .tcell {
+  gap: 8px;
+  padding: 16px 4px;
 }
 
 .hero__sample {
@@ -2399,14 +2396,6 @@ kbd {
   .site-nav a {
     padding: 6px 7px;
     font-size: 13px;
-  }
-
-  .hero__actions .tac-btn {
-    --h: 50px;
-    --fs: 15px;
-    --pad: 18px;
-    --badge: calc(var(--h) - var(--bezel) * 4);
-    --is: 14px;
   }
 
   .search {

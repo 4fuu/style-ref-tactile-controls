@@ -43,15 +43,20 @@
           <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Web Design System</p>
           <h1 class="hero__title">Tactile UI<span>轻拟物设计系统</span></h1>
           <p class="hero__lede">一道刻线分开内容，一层浅槽容纳输入。用细微的光影，让人一眼看出哪里可以操作。</p>
-          <div class="hero__actions">
-            <a class="tac-btn tac-btn--ember" href="components.html">
-              <span class="tac-btn__label">浏览组件</span>
-              <span class="tac-btn__badge"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          <nav class="keypanel hero__actions" aria-label="设计系统索引">
+            <a class="tcell tkey" href="foundations.html">
+              <svg class="tkey__icon tkey__icon--line" aria-hidden="true"><use href="#i-layers"/></svg>
+              <span class="tkey__label">设计规范</span>
             </a>
-            <a class="section__link" href="foundations.html">
-              设计规范 <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            <a class="tcell tkey" href="components.html">
+              <svg class="tkey__icon tkey__icon--line" aria-hidden="true"><use href="#i-grid"/></svg>
+              <span class="tkey__label">组件库</span>
             </a>
-          </div>
+            <a class="tcell tkey" href="templates.html">
+              <svg class="tkey__icon tkey__icon--line" aria-hidden="true"><use href="#i-layout"/></svg>
+              <span class="tkey__label">页面模板</span>
+            </a>
+          </nav>
         </div>
         <img class="hero__sample" src="assets/material.svg" width="540" height="404" alt="银灰、橙色与石墨黑三层材质的分解图">
       </div>
