@@ -466,12 +466,15 @@
 
   /* Home sample search ----------------------------------------------------- */
 
-  const heroGo = $('[data-hero-go]');
   const heroInput = $('[data-hero-search]');
-  if (heroGo) heroGo.addEventListener('click', () => { window.location.href = 'components.html'; });
   if (heroInput) {
-    heroInput.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter') window.location.href = 'components.html';
+    const resources = $$('.pillar');
+    heroInput.addEventListener('input', () => {
+      const query = heroInput.value.trim().toLowerCase();
+      resources.forEach((item) => {
+        item.hidden = !item.textContent.toLowerCase().includes(query);
+      });
+      $('[data-hero-empty]').hidden = resources.some((item) => !item.hidden);
     });
   }
 

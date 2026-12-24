@@ -18,16 +18,16 @@
   --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
 
   /* Ground and ink ------------------------------------------------------- */
-  --paper: #f1eee8;
-  --paper-2: #f7f5f0;
-  --surface: #fbfaf7;
-  --surface-2: #f4f1ea;
-  --ink: #1b1a18;
-  --ink-2: #4c4943;
-  --ink-3: #7a756b;
-  --ink-4: #a39d92;
-  --line: #e3ded4;
-  --line-2: #cdc7bb;
+  --paper: #eff0f2;
+  --paper-2: #f6f7f8;
+  --surface: #fafbfc;
+  --surface-2: #f2f3f5;
+  --ink: #191b1e;
+  --ink-2: #484d54;
+  --ink-3: #60666e;
+  --ink-4: #737980;
+  --line: #dcdfe3;
+  --line-2: #c6cacf;
 
   /* Accents -------------------------------------------------------------- */
   --ember: #ce451c;
@@ -45,12 +45,12 @@
   --rust-soft: #f6e1dc;
 
   /* Material ------------------------------------------------------------- */
-  --groove: rgba(64, 52, 36, 0.12);
-  --groove-soft: rgba(64, 52, 36, 0.07);
+  --groove: rgba(28, 32, 40, 0.12);
+  --groove-soft: rgba(28, 32, 40, 0.07);
   --light-edge: rgba(255, 255, 255, 0.85);
-  --shadow-1: 0 1px 2px rgba(64, 52, 36, 0.08);
-  --shadow-2: 0 14px 34px -16px rgba(64, 52, 36, 0.28), 0 2px 6px rgba(64, 52, 36, 0.06);
-  --shadow-3: 0 30px 64px -26px rgba(64, 52, 36, 0.36), 0 4px 12px rgba(64, 52, 36, 0.08);
+  --shadow-1: 0 1px 2px rgba(28, 32, 40, 0.08);
+  --shadow-2: 0 5px 12px -6px rgba(28, 32, 40, 0.2), 0 1px 3px rgba(28, 32, 40, 0.06);
+  --shadow-3: 0 16px 36px -14px rgba(28, 32, 40, 0.24), 0 3px 8px rgba(28, 32, 40, 0.06);
 
   /* Shape ---------------------------------------------------------------- */
   --r-slab: 6px;
@@ -71,7 +71,7 @@
   /* Glass bezel — reserved for buttons */
   --bezel-bg:
     linear-gradient(180deg, rgba(255, 255, 255, 0) 42%, var(--bezel-warm, rgba(255, 255, 255, 0.36)) 80%, var(--bezel-sheen, rgba(255, 255, 255, 0.5)) 100%),
-    linear-gradient(180deg, #b6babe 0%, #bbbec1 22%, #c7c8ca 52%, #cecfcf 74%, #c3c4c5 88%, #d2d1d0 100%);
+    linear-gradient(180deg, #b6babe 0%, #bbbec1 22%, #c7c8ca 52%, #cecfcf 74%, #c3c4c5 88%, #d0d1d3 100%);
   --bezel-edge:
     inset 0 0.5px 0 rgba(255, 255, 255, 0.4),
     inset 0 -0.5px 0 rgba(0, 0, 0, 0.22),
@@ -95,7 +95,7 @@ html {
 body {
   margin: 0;
   background:
-    radial-gradient(1200px 520px at 50% -180px, #fbf9f5 0%, rgba(251, 249, 245, 0) 70%),
+    radial-gradient(1200px 520px at 50% -180px, #f8f9fb 0%, rgba(248, 249, 251, 0) 70%),
     var(--paper);
   color: var(--ink);
   font-family: var(--font-sans);
@@ -399,14 +399,14 @@ svg {
 }
 
 .tac-btn--graphite {
-  --ink-btn: #fbfaf8;
-  --surface: linear-gradient(180deg, #6d6d6b 0%, #585856 5%, #474745 22%, #393937 62%, #434341 88%, #5e5e5b 96%, #2b2b29 100%);
+  --ink-btn: #f9fafc;
+  --surface: linear-gradient(180deg, #6c6d6f 0%, #57585a 5%, #464749 22%, #38393b 62%, #424345 88%, #5d5e60 96%, #2a2b2d 100%);
   --surface-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.32),
     inset 0 -1px 0 rgba(255, 255, 255, 0.12),
     0 1px 2px rgba(0, 0, 0, 0.55);
   --ambient: rgba(0, 0, 0, 0.36);
-  --badge-hi: #2c2c2a;
+  --badge-hi: #2b2c2e;
   --badge-lo: #141413;
   --badge-ink: #ffffff;
   --badge-ring: rgba(0, 0, 0, 0.55);

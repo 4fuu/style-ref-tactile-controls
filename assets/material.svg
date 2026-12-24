@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 404">
+  <defs>
+    <linearGradient id="silver" x2=".45" y2="1">
+      <stop stop-color="#c8cbd0"/><stop offset=".32" stop-color="#fff"/><stop offset=".68" stop-color="#ebecef"/><stop offset="1" stop-color="#bcbfc4"/>
+    </linearGradient>
+    <linearGradient id="rim">
+      <stop stop-color="#797d84"/><stop offset=".05" stop-color="#eee"/><stop offset=".44" stop-color="#b3b6bb"/><stop offset=".5" stop-color="#f6f6f7"/><stop offset=".57" stop-color="#94989f"/><stop offset=".95" stop-color="#696d74"/><stop offset="1" stop-color="#c6c9ce"/>
+    </linearGradient>
+    <linearGradient id="ember" x2="0" y2="1">
+      <stop stop-color="#9c2807"/><stop offset=".63" stop-color="#d33504"/><stop offset="1" stop-color="#ff6526"/>
+    </linearGradient>
+    <linearGradient id="base" x2="0" y2="1">
+      <stop stop-color="#121416"/><stop offset="1" stop-color="#505359"/>
+    </linearGradient>
+    <pattern id="grain" width="4" height="2" patternUnits="userSpaceOnUse">
+      <path d="M0 1h4" stroke="#24262a" stroke-opacity=".055"/>
+    </pattern>
+    <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="5" r="1.8" fill="white"/><circle cx="4" cy="4" r="1.8" fill="#797d82"/>
+    </pattern>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse" x="10" y="10">
+      <circle r="1" cx="10" cy="10" fill="#979ca4" opacity=".44"/>
+    </pattern>
+    <filter id="blur" x="-40%" y="-60%" width="180%" height="220%"><feGaussianBlur stdDeviation="14"/></filter>
+    <rect id="tile" x="-120" y="-120" width="240" height="240" rx="30" transform="matrix(.8 .42 -.8 .42 270 0)"/>
+    <clipPath id="plate"><use href="#tile"/></clipPath>
+    <path id="mark" d="M-52-43H52v22H13v72h-26v-72h-39Z"/>
+    <path id="cross" d="M-5 0H5M0-5V5" stroke="#93989e"/>
+  </defs>
+  <rect x="10" y="10" width="520" height="380" fill="url(#grid)"/>
+  <use href="#cross" x="40" y="40"/><use href="#cross" x="500" y="40"/>
+  <use href="#cross" x="40" y="360"/><use href="#cross" x="500" y="360"/>
+  <use href="#tile" y="296" fill="#17191c" opacity=".27" filter="url(#blur)"/>
+  <use href="#tile" y="280" fill="#15171b" stroke="#17191d" stroke-width="7"/>
+  <use href="#tile" y="271" fill="url(#base)" stroke="#717378" stroke-width="1.6"/>
+  <g transform="translate(0 271)" clip-path="url(#plate)"><use href="#tile" y="-23" fill="#08090b" opacity=".76" filter="url(#blur)"/></g>
+  <use href="#tile" y="213" fill="#a32806" stroke="#ae320d" stroke-width="3"/>
+  <use href="#tile" y="205" fill="url(#ember)" stroke="#ff9660" stroke-width="1.5"/>
+  <g transform="translate(0 205)" clip-path="url(#plate)"><use href="#tile" y="-23" fill="#521300" opacity=".48" filter="url(#blur)"/></g>
+  <use href="#tile" y="145" fill="url(#rim)" stroke="#74777d" stroke-width="1"/>
+  <use href="#tile" y="140" fill="url(#rim)" stroke="url(#rim)" stroke-width="8"/>
+  <use href="#tile" y="131" fill="url(#silver)" stroke="#b5b8bc" stroke-width="3"/>
+  <use href="#tile" y="131" fill="url(#grain)" stroke="white" stroke-width="1.7"/>
+  <g transform="matrix(.8 .42 -.8 .42 270 131)">
+    <use href="#mark" x="2" y="2" fill="white"/>
+    <use href="#mark" fill="url(#base)"/>
+    <rect x="52" y="76" width="40" height="16" fill="url(#dots)"/>
+    <circle cx="-84" cy="-84" r="8" fill="#fff"/><circle cx="-85" cy="-85" r="8" fill="#8f9194"/><circle cx="-85" cy="-85" r="6" fill="url(#ember)"/>
+  </g>
+</svg>
